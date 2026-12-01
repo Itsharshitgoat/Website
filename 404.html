@@ -83,8 +83,12 @@
             background: rgba(0,0,0,0.12);
         }
     </style>
-    <!-- Precompiled Tailwind CSS (last so page custom styles keep their original precedence) -->
+    <!-- Precompiled Tailwind CSS -->
     <link rel="stylesheet" href="./styles.css">
+    <style>
+        .font-mono { font-family: "Roboto Mono", monospace; }
+        .font-inter { font-family: "Inter", sans-serif; }
+    </style>
 </head>
 <body class="bg-[#F5F5F5] text-[#333333]">
     <div class="relative min-h-screen flex items-center justify-center px-6">
@@ -106,7 +110,7 @@
             </p>
 
             <!-- Back to Home (hero-style button) -->
-            <a href="index.html" class="btn-reveal bg-primary text-white px-8 py-3 rounded-lg font-medium inline-flex items-center gap-2 relative overflow-hidden group rise-in rise-in-4">
+            <a href="./index.html" class="btn-reveal bg-primary text-white px-8 py-3 rounded-lg font-medium inline-flex items-center gap-2 relative overflow-hidden group rise-in rise-in-4">
                 <div class="btn-sweep"></div>
                 <span class="relative z-10 inline-flex items-center gap-2">
                     <i class="ri-arrow-left-line text-lg"></i>

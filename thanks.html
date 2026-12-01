@@ -19,9 +19,9 @@
     <meta property="og:title" content="Thank You | Harshit - VIP Club">
     <meta property="og:description" content="Thank you for reaching out! You're now a VIP member of Harshit's inner circle.">
     <meta property="og:image" content="https://itsharshitgoat.github.io/Website/og.png">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1442">
+    <meta property="og:image:height" content="903">
     <meta property="og:image:alt" content="Harshit's Portfolio Preview">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Thank You | Harshit - VIP Club">
@@ -36,7 +36,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     <style>
         html {
@@ -164,6 +164,11 @@
             if (memberIdElement) {
                 memberIdElement.textContent = generateMemberID();
             }
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) closeModal(this.id);
+                });
+            });
         });
         // Modal Functions
         function openModal(modalId) {
@@ -177,7 +182,7 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
+                document.body.style.overflow = '';
             }
         }
         // Share Functions
@@ -185,7 +190,7 @@
             const memberId = document.getElementById('member-id').textContent;
             const text = `Just became a VIP member with ID ${memberId}! Excited to join the exclusive club! 🎉 #VIPClub`;
             const url = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
         function shareOnInstagram() {
             alert('To share on Instagram Stories, download the VIP card using the Download button and upload it to your Instagram Story!');
@@ -195,7 +200,7 @@
             const title = `I’m a VIP Member! ID: ${memberId}`;
             const text = `Just joined an exclusive VIP club with my unique Member ID: ${memberId}. Excited for what’s next! 🎉`;
             const url = `https://www.reddit.com/submit?title=${encodeURIComponent(title)}&text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank');
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
         // Load the screenshot library only when the VIP card is actually downloaded.
         let html2canvasPromise;
@@ -206,7 +211,11 @@
                 const script = document.createElement('script');
                 script.src = 'https://html2canvas.hertzen.com/dist/html2canvas.min.js';
                 script.onload = () => resolve(window.html2canvas);
-                script.onerror = reject;
+                script.onerror = () => {
+                    html2canvasPromise = null;
+                    script.remove();
+                    reject(new Error('Failed to load html2canvas'));
+                };
                 document.head.appendChild(script);
             });
             return html2canvasPromise;
@@ -227,8 +236,12 @@
             });
         }
     </script>
-    <!-- Precompiled Tailwind CSS (last so page custom styles keep their original precedence) -->
+    <!-- Precompiled Tailwind CSS -->
     <link rel="stylesheet" href="./styles.css">
+    <style>
+        .font-mono { font-family: "Roboto Mono", monospace; }
+        .font-inter { font-family: "Inter", sans-serif; }
+    </style>
 </head>
 <body class="bg-[#F5F5F5] text-[#333333]">
     <div class="min-h-screen flex items-center justify-center px-4">

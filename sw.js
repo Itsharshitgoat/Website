@@ -31,31 +31,54 @@ self.addEventListener('fetch', event => {
 
   // Pages: always try the network first so content stays fresh, fall back offline.
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+        }
         return response;
-      }).catch(() => caches.match(request).then(cached => cached || caches.match('./index.html')))
-    );
+      } catch (_) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        const fallback = await caches.match('./index.html');
+        return fallback || Response.error();
+      }
+    })());
     return;
   }
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // third-party assets are not cached here
 
-  // Local static assets: stale-while-revalidate, tiny payloads only.
-  event.respondWith(
-    caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+  // Local static assets: stale-while-revalidate. Return cached copies immediately
+  // and refresh them in the background, without blocking on the network.
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) {
+      event.waitUntil((async () => {
+        try {
+          const response = await fetch(request);
+          if (response && response.ok) {
+            await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+          }
+        } catch (_) {
+          // Offline: keep serving the cached copy.
         }
-        return response;
-      }).catch(() => cached);
+      })());
+      return cached;
+    }
 
-      return cached || network;
-    })
-  );
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+      }
+      return response;
+    } catch (_) {
+      return Response.error();
+    }
+  })());
 });

@@ -21,9 +21,9 @@
 <meta property="og:title" content="Harshit | itsharshitgoat - Portfolio">
 <meta property="og:description" content="Portfolio of Harshit, discover my projects, skills, and journey.">
 <meta property="og:image" content="https://itsharshitgoat.github.io/Website/og.png">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1442">
+<meta property="og:image:height" content="903">
 <meta property="og:image:alt" content="Harshit's Portfolio Preview">
 
 <!-- Twitter Card data -->
@@ -51,44 +51,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
-
-<script>
-const skills = [
-  { name: 'HTML', level: 90, icon: 'ri-html5-line' },
-  { name: 'CSS', level: 85, icon: 'ri-css3-line' },
-  { name: 'JavaScript', level: 80, icon: 'ri-javascript-line' },
-  { name: 'React', level: 75, icon: 'ri-reactjs-line' },
-  { name: 'Node.js', level: 70, icon: 'ri-nodejs-line' },
-  { name: 'Python', level: 85, icon: 'ri-python-line' },
-  { name: 'VS Code', level: 85, icon: 'ri-code-box-line' },
-  { name: 'Photoshop', level: 75, icon: 'ri-photoshop-line' },
-  { name: 'Premiere Pro', level: 70, icon: 'ri-movie-line' },
-  { name: 'Notion', level: 80, icon: 'ri-file-list-line' }
-];
-function renderSkills() {
-  const skillsContainer = document.getElementById('skills-container');
-  if (!skillsContainer) return;
-
-  skills.forEach(skill => {
-    const skillElement = document.createElement('div');
-    skillElement.className = 'skill-item p-4 bg-white/80 rounded-lg shadow-md hover:shadow-lg transition-all';
-    skillElement.innerHTML = `
-      <div class="flex items-center gap-3 mb-2">
-        <i class="${skill.icon} text-2xl text-primary"></i>
-        <h3 class="font-semibold text-sm md:text-base hidden md:block">${skill.name}</h3>
-      </div>
-      <div class="w-full bg-gray-200 rounded-full h-2.5">
-        <div class="bg-primary h-2.5 rounded-full transition-all duration-1000" style="width: 0%"></div>
-      </div>
-    `;
-    skillsContainer.appendChild(skillElement);
-    setTimeout(() => {
-      skillElement.querySelector('.bg-primary').style.width = `${skill.level}%`;
-    }, 200);
-  });
-}
-document.addEventListener('DOMContentLoaded', renderSkills);
-</script>
+<!-- Precompiled Tailwind CSS -->
+<link rel="stylesheet" href="./styles.css">
 <style>
 :where([class^="ri-"])::before { content: "\f3c2"; }
 html {
@@ -179,7 +143,7 @@ opacity: 0;
 .hamburger-menu.active .bar:nth-child(3) {
 transform: rotate(-45deg) translate(6px, -6px);
 }
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
 .scroll-btn {
 display: none !important;
 }
@@ -237,11 +201,17 @@ height: 2.5rem !important;
 object-fit: contain !important;
 }
 }
-@media (max-width: 768px) {
-a, button {
+@media (max-width: 767.98px) {
+#desktop-nav-container a.nav-link,
+#mobile-nav-container a.mobile-nav-link {
 min-height: 44px;
+}
+#desktop-nav-container a.nav-link {
+/* Eight 44px-wide links exceed the 95vw pill on small phones. */
+min-width: 34px;
+}
+#mobile-nav-container a.mobile-nav-link {
 min-width: 44px;
-padding: 12px;
 }
 }
 @media (max-width: 768px) {
@@ -420,7 +390,7 @@ font-size: 16px;
   0%, 100% { box-shadow: 0 0 6px rgba(0,71,171,0.9), 0 0 14px rgba(0,71,171,0.6); }
   50% { box-shadow: 0 0 10px rgba(0,71,171,1), 0 0 22px rgba(0,71,171,0.85); }
 }
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   /* Prevent anchored sections from being hidden under the fixed nav on small screens */
   section {
     scroll-margin-top: 0px; /* Handled by scroll-padding-top on html */
@@ -459,7 +429,7 @@ font-size: 16px;
     font-size: 0.875rem !important;
     margin-bottom: 1rem !important;
   }
-  #projects a button, #projects a.bg-primary {
+  #projects a.bg-primary {
     width: 100% !important;
     padding: 0.75rem 1rem !important;
     font-size: 0.875rem !important;
@@ -664,7 +634,7 @@ font-size: 16px;
   width: 6px; height: 6px;
   background: #22c55e;
   border-radius: 50%;
-  animation: ghDot 2s ease-in-out infinite;
+  animation: none;
 }
 .gh-full-link {
   font-family: "Inter", sans-serif;
@@ -844,7 +814,7 @@ font-size: 16px;
   justify-content: center;
   gap: 10px;
   margin-bottom: 1.25rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 .section-sub-icon {
   width: 32px;
@@ -952,6 +922,8 @@ font-size: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 </style>
 <style>
@@ -1552,8 +1524,26 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
     if (e) e.stopPropagation();
   }
 </script>
-<!-- Precompiled Tailwind CSS (last so page custom styles keep their original precedence) -->
-<link rel="stylesheet" href="./styles.css">
+<style>
+.font-mono { font-family: "Roboto Mono", monospace; }
+.font-inter { font-family: "Inter", sans-serif; }
+.hover\:text-\[\#0059b2\]:hover { color: #0059b2; }
+
+/* styles.css only ships the outer/inset shadows separately; these are the
+   comma-combined variants used by the glass pills and Featured badges. */
+[class~="shadow-[0_8px_32px_rgba(0,0,0,0.1),inset_0_0_10px_rgba(255,255,255,0.5)]"] {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+[class~="shadow-[0_4px_12px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.8)]"] {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+[class~="shadow-[0_4px_15px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.4)]"] {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+[class~="shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)]"] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+</style>
 </head>
 <body class="bg-[#F5F5F5] text-[#333333]">
 
@@ -1585,7 +1575,7 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
 
                 <div class="quiet-book-3d book-pos-1">
                     <div class="book-front">
-                        <img loading="lazy" src="https://m.media-amazon.com/images/I/81FjSaTN0AL._AC_UF1000,1000_QL80_.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Star Wars Book Cover">
+                        <img loading="lazy" src="https://m.media-amazon.com/images/I/81FjSaTN0AL._AC_UF1000,1000_QL80_.jpg" class="absolute inset-0 w-full h-full object-cover" alt="The Art of Game Design Book Cover">
 
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                         <div class="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/20"></div>
@@ -1664,21 +1654,20 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
 
         </div>
     </div>
-    </div>
 
     <!-- Ethereal Scroll Down Indicator -->
     <div id="scroll-to-return-indicator" class="absolute bottom-4 left-1/2 flex flex-col items-center pointer-events-none z-40 w-full">
         <span class="text-gray-900 font-bold font-inter text-[10px] tracking-[0.3em] uppercase mb-1 md:mb-3 text-center drop-shadow-md">Scroll Down</span>
         <i class="ri-arrow-down-double-line text-gray-900 font-bold text-2xl animate-bounce drop-shadow-md"></i>
     </div>
-</div>
+    </div>
 
 <!-- Top Scroll Mask -->
 <div id="top-scroll-mask" class="fixed top-0 left-0 right-0 h-32 md:h-40 z-30 pointer-events-none" style="background: linear-gradient(to bottom, rgba(245, 245, 245, 1) 10%, rgba(245, 245, 245, 0.6) 50%, rgba(245, 245, 245, 0) 100%); mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"></div>
 
-<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[max-content] max-w-[95vw] sm:max-w-none bg-white/30 backdrop-blur-xl z-50 shadow-[0_8px_32px_rgba(0,0,0,0.1)] shadow-[inset_0_0_10px_rgba(255,255,255,0.5)] rounded-full border border-white/40 flex justify-center">
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[max-content] max-w-[95vw] sm:max-w-none bg-white/30 backdrop-blur-xl z-50 shadow-[0_8px_32px_rgba(0,0,0,0.1),inset_0_0_10px_rgba(255,255,255,0.5)] rounded-full border border-white/40 flex justify-center overflow-x-auto">
 <div class="px-1.5 sm:px-2 md:px-4 py-1.5 sm:py-2 relative" id="desktop-nav-container">
-<div id="nav-blob" class="absolute bg-white/40 backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] border border-white/50 rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none z-0 left-0 top-0 h-10 w-10"></div>
+<div id="nav-blob" class="absolute bg-white/40 backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.8)] border border-white/50 rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none z-0 left-0 top-0 h-10 w-10"></div>
 <div class="flex items-center space-x-0.5 sm:space-x-1 md:space-x-2 relative z-10">
 <a href="#home" class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-600 hover:text-primary transition-colors relative nav-link rounded-full" data-section="home">
 <i class="ri-home-line text-base sm:text-lg md:text-xl"></i>
@@ -1710,7 +1699,7 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
 
 <!-- Now Playing Liquid Glass Pill -->
 <div id="now-playing-pill" class="fixed top-[85px] md:top-[90px] left-1/2 -translate-x-1/2 z-[100] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] opacity-0 translate-y-[-10px] pointer-events-none scale-75 md:scale-95 origin-top">
-  <a id="lastfm-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-1.5 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-[0_4px_15px_rgba(0,0,0,0.05)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] rounded-full hover:bg-white/40 transition-colors pointer-events-auto cursor-pointer">
+  <a id="lastfm-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-1.5 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-[0_4px_15px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.4)] rounded-full hover:bg-white/40 transition-colors cursor-pointer">
     <div class="equalizer" id="eq-animation">
       <div class="eq-bar"></div>
       <div class="eq-bar"></div>
@@ -1727,9 +1716,9 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
   </a>
 </div>
 
-<div id="mobile-menu" class="hidden md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-white/30 backdrop-blur-xl z-40 shadow-[0_8px_32px_rgba(0,0,0,0.1)] shadow-[inset_0_0_10px_rgba(255,255,255,0.5)] rounded-full border border-white/40">
+<div id="mobile-menu" class="hidden md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-white/30 backdrop-blur-xl z-40 shadow-[0_8px_32px_rgba(0,0,0,0.1),inset_0_0_10px_rgba(255,255,255,0.5)] rounded-full border border-white/40">
 <div class="px-4 py-2 relative" id="mobile-nav-container">
-<div id="mobile-nav-blob" class="absolute bg-white/40 backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] border border-white/50 rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none z-0 left-0 top-0 h-10 w-10"></div>
+<div id="mobile-nav-blob" class="absolute bg-white/40 backdrop-blur-md shadow-[0_4px_12px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.8)] border border-white/50 rounded-full transition-all duration-300 ease-out opacity-0 pointer-events-none z-0 left-0 top-0 h-10 w-10"></div>
 <div class="flex items-center space-x-2 relative z-10">
 <a href="#home" class="w-10 h-10 flex items-center justify-center text-gray-600 hover:text-primary transition-colors rounded-full mobile-nav-link">
 <i class="ri-home-line text-xl"></i>
@@ -1767,10 +1756,9 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
 <p class="font-inter text-xl text-gray-600 mb-4 max-w-2xl mx-auto opacity-0 translate-y-4 transition-all duration-700 delay-100" id="hero-description">AI & OS developer, tech enthusiast, and part-time wizard trying to redesign the future because reality clearly needs a software update.</p>
 <p id="hero-tagline-container" class="font-mono text-lg text-primary mb-8 max-w-2xl mx-auto opacity-0 translate-y-4 transition-all duration-700 delay-200"><span id="hero-tagline"></span><span class="typewriter-cursor">|</span></p>
 <div class="flex justify-center items-center gap-4">
-  <a href="https://github.com/Itsharshitgoat" class="bg-primary text-white px-5 py-2 font-medium transition-all duration-300 flex items-center relative overflow-hidden group rounded-lg">
+  <a href="https://github.com/Itsharshitgoat" aria-label="GitHub profile" title="GitHub profile" class="bg-primary text-white px-5 py-2 font-medium transition-all duration-300 flex items-center relative overflow-hidden group rounded-lg">
     <span class="relative z-10 flex items-center">
       <i class="ri-github-line text-lg mr-1"></i>
-      <span></span>
     </span>
     <div class="absolute inset-0 bg-black/10 transform translate-y-full transition-transform duration-300 group-hover:translate-y-0"></div>
   </a>
@@ -1783,10 +1771,9 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
     <div class="absolute inset-0 bg-black/10 transform translate-y-full transition-transform duration-300 group-hover:translate-y-0"></div>
   </a>
 
-  <a href="https://gitlab.com/itsharshitgoat" class="bg-primary text-white px-5 py-2 font-medium transition-all duration-300 flex items-center relative overflow-hidden group rounded-lg">
+  <a href="https://gitlab.com/itsharshitgoat" aria-label="GitLab profile" title="GitLab profile" class="bg-primary text-white px-5 py-2 font-medium transition-all duration-300 flex items-center relative overflow-hidden group rounded-lg">
     <span class="relative z-10 flex items-center">
       <i class="ri-gitlab-line text-lg mr-1"></i>
-      <span></span>
     </span>
     <div class="absolute inset-0 bg-black/10 transform translate-y-full transition-transform duration-300 group-hover:translate-y-0"></div>
   </a>
@@ -1799,6 +1786,7 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
   </span>
 </div>
 
+</div>
 </div>
 </section>
 <section id="about" class="bg-gradient-to-br from-white/80 to-white/40 backdrop-blur-md rounded-3xl shadow-xl mx-4 my-8 border border-white/20 animate-section">
@@ -1834,7 +1822,7 @@ body.hell-descent-2 .hell-bg-gradient { opacity: 0.95; }
 <div class="grid md:grid-cols-3 gap-8">
 <div class="relative group rounded-xl overflow-hidden shadow-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border border-white/20 h-80">
 <img loading="lazy" src="https://images.unsplash.com/photo-1648737966326-eb0770cec304?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-alt="Photography"
+alt="Binge Watcher cover"
 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
 <div class="absolute inset-x-0 bottom-0 p-6 z-10 flex flex-col justify-end text-white">
@@ -1987,7 +1975,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="skill-pill group">
 <div class="skill-pill-icon" style="background: rgba(36, 41, 47, 0.08);">
-<img src="https://pic.macked.app/static/4adbed9abba859c27f8b8505796f72a1-1768202466.webp" alt=App" loading="lazy">
+<img src="https://pic.macked.app/static/4adbed9abba859c27f8b8505796f72a1-1768202466.webp" alt="App" loading="lazy">
 </div>
 <span class="skill-pill-name">Kaset</span>
 </div>
@@ -2001,7 +1989,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="skill-pill group">
 <div class="skill-pill-icon" style="background: rgba(130, 87, 229, 0.08);">
-<img src="https://s3-new.macosicons.com/macosicons/parse/low_res_OpenCode__Dark__-_macOS_27_Ev1lKSmIwW-b256d3d533.png" alt=App" loading="lazy">
+<img src="https://s3-new.macosicons.com/macosicons/parse/low_res_OpenCode__Dark__-_macOS_27_Ev1lKSmIwW-b256d3d533.png" alt="App" loading="lazy">
 </div>
 <span class="skill-pill-name">OpenCode</span>
 </div>
@@ -2018,6 +2006,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 </div>
 </div>
 
+<div class="max-w-7xl mx-auto px-4">
 <!-- GitHub Contribution Graph (Full Width at Bottom) -->
 <h3 class="section-sub-title justify-center mt-12 md:mt-16"><span class="section-sub-icon"><i class="ri-git-merge-line"></i></span>Open Source Contributions</h3>
 <div class="gh-full-card" id="gh-contribution-graph">
@@ -2030,7 +2019,6 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
     </div>
   </div>
 </div>
-
 </div>
 </section>
 
@@ -2138,11 +2126,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
         <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xj5p-caf05e6d-8304-4618-88ed-1eef98716619.jpg/v1/fill/w_1108,h_721,q_70,strp/harshit_prasad_profile_by_itsharshitgoat_dm5xj5p-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4ajVwLWNhZjA1ZTZkLTgzMDQtNDYxOC04OGVkLTFlZWY5ODcxNjYxOS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.3y_Yq7czXmpEPVKsEaCPtYgxvG8sGNqyhLqmCrLRQZ8" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xj5p-caf05e6d-8304-4618-88ed-1eef98716619.jpg/v1/fill/w_1108,h_721,q_70,strp/harshit_prasad_profile_by_itsharshitgoat_dm5xj5p-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4ajVwLWNhZjA1ZTZkLTgzMDQtNDYxOC04OGVkLTFlZWY5ODcxNjYxOS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.3y_Yq7czXmpEPVKsEaCPtYgxvG8sGNqyhLqmCrLRQZ8" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2179,11 +2167,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0jcsp-84044272-2af6-4580-badb-6290d92c8b37.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_53_11pm_by_itsharshitgoat_dm0jcsp-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqY3NwLTg0MDQ0MjcyLTJhZjYtNDU4MC1iYWRiLTYyOTBkOTJjOGIzNy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.HnnST4BZ-LWLFV1sN5MrLiXtJAbfLC-4-mmXdONjsas" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0jcsp-84044272-2af6-4580-badb-6290d92c8b37.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_53_11pm_by_itsharshitgoat_dm0jcsp-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqY3NwLTg0MDQ0MjcyLTJhZjYtNDU4MC1iYWRiLTYyOTBkOTJjOGIzNy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.HnnST4BZ-LWLFV1sN5MrLiXtJAbfLC-4-mmXdONjsas" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2220,11 +2208,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7wd03-2c2c3b47-3fa8-481d-a2e0-3da64da43c7e.png/v1/fill/w_1254,h_637,q_70,strp/capture_by_itsharshitgoat_dk7wd03-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjUxIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3ZDAzLTJjMmMzYjQ3LTNmYTgtNDgxZC1hMmUwLTNkYTY0ZGE0M2M3ZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.NV8jEnsEBi4uF9VGnDukIgLzMFCBf7w13aIKRnrBIBk" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7wd03-2c2c3b47-3fa8-481d-a2e0-3da64da43c7e.png/v1/fill/w_1254,h_637,q_70,strp/capture_by_itsharshitgoat_dk7wd03-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjUxIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3ZDAzLTJjMmMzYjQ3LTNmYTgtNDgxZC1hMmUwLTNkYTY0ZGE0M2M3ZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.NV8jEnsEBi4uF9VGnDukIgLzMFCBf7w13aIKRnrBIBk" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2261,11 +2249,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-9">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djot3da-7726a9c7-4c16-4e01-9c86-027762cf91aa.png/v1/fit/w_828,h_616,q_70,strp/z_by_itsharshitgoat_djot3da-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzI1IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kam90M2RhLTc3MjZhOWM3LTRjMTYtNGUwMS05Yzg2LTAyNzc2MmNmOTFhYS5wbmciLCJ3aWR0aCI6Ijw9OTczIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.7M7Y5CEobGXFZmTerMpN7jl3pmM68-Z-CL2rgmfgxCQ" alt="Project 5" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2302,11 +2290,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://i.imgur.com/YQCMBld.png" alt="Project 1" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2343,11 +2331,11 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-9">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://i.imgur.com/J0RXlcj.png" alt="Project 2" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
-        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-1 px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 shadow-[0_2px_8px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] rounded-full text-white text-[10px] font-bold tracking-wider uppercase">
           Featured
         </div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
@@ -2384,19 +2372,19 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xnh6-262aa769-1e05-4d86-8463-eb4204b7eb5d.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_38_54pm_by_itsharshitgoat_dm8xnh6-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmg2LTI2MmFhNzY5LTFlMDUtNGQ4Ni04NDYzLWViNDIwNGI3ZWI1ZC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.W5DYqf1kFu-2cbxivpzfluaJ_gpGrFYinx-yexuqdtI" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xnh6-262aa769-1e05-4d86-8463-eb4204b7eb5d.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_38_54pm_by_itsharshitgoat_dm8xnh6-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmg2LTI2MmFhNzY5LTFlMDUtNGQ4Ni04NDYzLWViNDIwNGI3ZWI1ZC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.W5DYqf1kFu-2cbxivpzfluaJ_gpGrFYinx-yexuqdtI" alt="SCA project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">SCA</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
         <a href="https://github.com/Itsharshitgoat/School-Of-Computer-Application" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
-            <span class="md:hidden">Download App</span>
+            <span class="md:hidden">View Code</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
-        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Carbon Path">
+        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind SCA">
           <i class="ri-lightbulb-line text-lg"></i>
         </button>
       </div>
@@ -2422,19 +2410,19 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xng7-9ec2558e-ff30-4eb2-9efc-478cf2f640aa.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_39_16pm_by_itsharshitgoat_dm8xng7-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmc3LTllYzI1NThlLWZmMzAtNGViMi05ZWZjLTQ3OGNmMmY2NDBhYS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.9d6-La32Q21XIjdCYhOh0gYyjccZMJtsDCDCqn_1a9M" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xng7-9ec2558e-ff30-4eb2-9efc-478cf2f640aa.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_39_16pm_by_itsharshitgoat_dm8xng7-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmc3LTllYzI1NThlLWZmMzAtNGViMi05ZWZjLTQ3OGNmMmY2NDBhYS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.9d6-La32Q21XIjdCYhOh0gYyjccZMJtsDCDCqn_1a9M" alt="Touch Grass project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Touch Grass</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
         <a href="https://itsharshitgoat.github.io/touchgrass/" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
-            <span class="md:hidden">Download App</span>
+            <span class="md:hidden">Visit Site</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
-        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Carbon Path">
+        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Touch Grass">
           <i class="ri-lightbulb-line text-lg"></i>
         </button>
       </div>
@@ -2460,19 +2448,19 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xnhw-fc14ed68-3f26-4c2b-9d99-b739a2e0eecf.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_38_32pm_by_itsharshitgoat_dm8xnhw-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmh3LWZjMTRlZDY4LTNmMjYtNGMyYi05ZDk5LWI3MzlhMmUwZWVjZi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.cyV27NVrOu5tAEO6GSStJUeOv8Z13Hw6RQ0Je6SJ7Oc" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm8xnhw-fc14ed68-3f26-4c2b-9d99-b739a2e0eecf.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_15_at_9_38_32pm_by_itsharshitgoat_dm8xnhw-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTh4bmh3LWZjMTRlZDY4LTNmMjYtNGMyYi05ZDk5LWI3MzlhMmUwZWVjZi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.cyV27NVrOu5tAEO6GSStJUeOv8Z13Hw6RQ0Je6SJ7Oc" alt="LLM - 101 project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">LLM - 101</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
         <a href="https://github.com/Itsharshitgoat/LLM-101" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
-            <span class="md:hidden">Download App</span>
+            <span class="md:hidden">View Code</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
-        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Carbon Path">
+        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind LLM - 101">
           <i class="ri-lightbulb-line text-lg"></i>
         </button>
       </div>
@@ -2498,16 +2486,16 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xsk6-dca63d85-57d5-45fe-b7e7-46770628a62f.png/v1/fill/w_1032,h_774,q_70,strp/88shots_so_by_itsharshitgoat_dm5xsk6-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTYwIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4c2s2LWRjYTYzZDg1LTU3ZDUtNDVmZS1iN2U3LTQ2NzcwNjI4YTYyZi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.rrzB4PA42-KwBC0pPCesiLPSzXksGh-B_CrcFiCsKs4" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xsk6-dca63d85-57d5-45fe-b7e7-46770628a62f.png/v1/fill/w_1032,h_774,q_70,strp/88shots_so_by_itsharshitgoat_dm5xsk6-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTYwIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4c2s2LWRjYTYzZDg1LTU3ZDUtNDVmZS1iN2U3LTQ2NzcwNjI4YTYyZi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.rrzB4PA42-KwBC0pPCesiLPSzXksGh-B_CrcFiCsKs4" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Tasks Master</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
         <a href="https://github.com/Itsharshitgoat/taskMaster" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
-            <span class="md:hidden">Download App</span>
+            <span class="md:hidden">View Code</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
         <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind tasks master">
@@ -2536,19 +2524,19 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xjaa-371cb39c-bb2f-42e1-a823-d377028de6de.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_02_at_3_39_03pm_by_itsharshitgoat_dm5xjaa-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4amFhLTM3MWNiMzljLWJiMmYtNDJlMS1hODIzLWQzNzcwMjhkZTZkZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.i9WMmYvOPtt2Q6O1uBeAAMUB469DTm54A86LZUTHb-o" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm5xjaa-371cb39c-bb2f-42e1-a823-d377028de6de.png/v1/fill/w_1108,h_721,q_70,strp/screenshot_2026_06_02_at_3_39_03pm_by_itsharshitgoat_dm5xjaa-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODMzIiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTV4amFhLTM3MWNiMzljLWJiMmYtNDJlMS1hODIzLWQzNzcwMjhkZTZkZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.i9WMmYvOPtt2Q6O1uBeAAMUB469DTm54A86LZUTHb-o" alt="Carbon Path project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Carbon Path</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
         <a href="https://github.com/Itsharshitgoat/School-Of-Computer-Application/tree/main/JMP" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
-            <span class="md:hidden">Download App</span>
+            <span class="md:hidden">View Code</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
-        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Carbon Path">
+        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind JMP">
           <i class="ri-lightbulb-line text-lg"></i>
         </button>
       </div>
@@ -2574,15 +2562,15 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0jaqh-cb9a2b13-6c53-43d0-8129-acc6d84c5686.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_46_29pm_by_itsharshitgoat_dm0jaqh-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqYXFoLWNiOWEyYjEzLTZjNTMtNDNkMC04MTI5LWFjYzZkODRjNTY4Ni5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.SKRnSSiceb6mMezyJJEoNnKyrUQjUiTGNuGUb5_4QD4" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0jaqh-cb9a2b13-6c53-43d0-8129-acc6d84c5686.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_46_29pm_by_itsharshitgoat_dm0jaqh-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqYXFoLWNiOWEyYjEzLTZjNTMtNDNkMC04MTI5LWFjYzZkODRjNTY4Ni5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.SKRnSSiceb6mMezyJJEoNnKyrUQjUiTGNuGUb5_4QD4" alt="Board project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Board</h3>
 
       <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
-        <a href="https://itsharshitgoat.github.io/Vibecode101/" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
+        <a href="https://itsharshitgoat.github.io/Board/" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
             <span class="md:hidden">View Website</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
@@ -2612,9 +2600,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0j8e1-9c1358a4-95ff-495a-8fa4-c341dc6db11c.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_37_19pm_by_itsharshitgoat_dm0j8e1-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqOGUxLTljMTM1OGE0LTk1ZmYtNDk1YS04ZmE0LWMzNDFkYzZkYjExYy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.7q1kHySHj3QVs91JNQ5BUayZdAN8JJFXkJ6F8Y5wSlc" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dm0j8e1-9c1358a4-95ff-495a-8fa4-c341dc6db11c.png/v1/fill/w_1132,h_706,q_70,strp/screenshot_2026_05_09_at_6_37_19pm_by_itsharshitgoat_dm0j8e1-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Nzk5IiwicGF0aCI6Ii9mLzVlYWYwYzU1LWE5Y2QtNDM3MS04NjAwLTY5NmY2MjQ4YjY3YS9kbTBqOGUxLTljMTM1OGE0LTk1ZmYtNDk1YS04ZmE0LWMzNDFkYzZkYjExYy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.7q1kHySHj3QVs91JNQ5BUayZdAN8JJFXkJ6F8Y5wSlc" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">PKM</h3>
@@ -2650,9 +2638,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdqf9-b5c3c6ec-cda8-4c2d-a35f-0510d3c109d6.png/v1/fill/w_1249,h_640,q_70,strp/screenshotrtt_2025_09_02_015758_by_itsharshitgoat_dkgdqf9-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjU2IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dkcWY5LWI1YzNjNmVjLWNkYTgtNGMyZC1hMzVmLTA1MTBkM2MxMDlkNi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.pOhcI8aR3cWmewrEdNlBP3ftMdGZhqCwmN4vX5RvKdY" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdqf9-b5c3c6ec-cda8-4c2d-a35f-0510d3c109d6.png/v1/fill/w_1249,h_640,q_70,strp/screenshotrtt_2025_09_02_015758_by_itsharshitgoat_dkgdqf9-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjU2IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dkcWY5LWI1YzNjNmVjLWNkYTgtNGMyZC1hMzVmLTA1MTBkM2MxMDlkNi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.pOhcI8aR3cWmewrEdNlBP3ftMdGZhqCwmN4vX5RvKdY" alt="View project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">View</h3>
@@ -2688,9 +2676,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7w54c-58f82db4-0bca-4551-b7e5-4da67afe4df5.png/v1/fill/w_1239,h_645,q_70,strp/capture_by_itsharshitgoat_dk7w54c-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjY2IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3NTRjLTU4ZjgyZGI0LTBiY2EtNDU1MS1iN2U1LTRkYTY3YWZlNGRmNS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.V6Qi0kVocHz6luaMEBIeRICdhi_kjwDeJzokx0tWRE8" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7w54c-58f82db4-0bca-4551-b7e5-4da67afe4df5.png/v1/fill/w_1239,h_645,q_70,strp/capture_by_itsharshitgoat_dk7w54c-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjY2IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3NTRjLTU4ZjgyZGI0LTBiY2EtNDU1MS1iN2U1LTRkYTY3YWZlNGRmNS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.V6Qi0kVocHz6luaMEBIeRICdhi_kjwDeJzokx0tWRE8" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Quest</h3>
@@ -2726,7 +2714,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-10">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djyi3e1-8d609c80-7aa3-4cbf-b56a-e7f663088a59.png/v1/fill/w_1259,h_634,q_70,strp/capture_by_itsharshitgoat_djyi3e1-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjQ1IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanlpM2UxLThkNjA5YzgwLTdhYTMtNGNiZi1iNTZhLWU3ZjY2MzA4OGE1OS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.1XUhMAQpQY4fU0ayAK3K3g-BeFYqB0-67hqN-DCpZSQ" alt="Project 6" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
@@ -2764,9 +2752,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdnf3-d4461f3e-3f70-47cf-93ed-51322c430553.png/v1/fill/w_1227,h_651,q_70,strp/screenshot_2025_09_02_0148278_by_itsharshitgoat_dkgdnf3-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjgwIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dkbmYzLWQ0NDYxZjNlLTNmNzAtNDdjZi05M2VkLTUxMzIyYzQzMDU1My5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.msL7CcA8ZWhBixw4NjReOFRiFZi5Nf68pTBB9pu1o9s" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdnf3-d4461f3e-3f70-47cf-93ed-51322c430553.png/v1/fill/w_1227,h_651,q_70,strp/screenshot_2025_09_02_0148278_by_itsharshitgoat_dkgdnf3-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjgwIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dkbmYzLWQ0NDYxZjNlLTNmNzAtNDdjZi05M2VkLTUxMzIyYzQzMDU1My5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.msL7CcA8ZWhBixw4NjReOFRiFZi5Nf68pTBB9pu1o9s" alt="Rock Paper Scissors project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">R P S</h3>
@@ -2802,7 +2790,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-9">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djtvpt2-a9deae50-5c35-4384-afb9-ed07514918ba.png/v1/fill/w_1251,h_639,q_70,strp/capture_by_itsharshitgoat_djtvpt2-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjU0IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanR2cHQyLWE5ZGVhZTUwLTVjMzUtNDM4NC1hZmI5LWVkMDc1MTQ5MThiYS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.ErRyDI8rb6EFoywjHTubtN7f7D0c4WkIRqGeojigXZ0" alt="Project 5" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
@@ -2840,7 +2828,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-10">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djzkrau-553fe516-4269-4ed2-ab6f-a5f2b4c4268e.png/v1/fill/w_1225,h_652,q_70,strp/capture_by_itsharshitgoat_djzkrau-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjgyIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanprcmF1LTU1M2ZlNTE2LTQyNjktNGVkMi1hYjZmLWE1ZjJiNGM0MjY4ZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.qbkf2NXDFCReSZSp8iYNnns2WtWYQp1bIq0dcYjF2D8" alt="Project 6" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
@@ -2878,9 +2866,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djzpsm5-9d226eab-eabe-4a5b-9385-41f6866794d0.png/v1/fill/w_1227,h_651,q_70,strp/capture_by_itsharshitgoat_djzpsm5-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjgwIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanpwc201LTlkMjI2ZWFiLWVhYmUtNGE1Yi05Mzg1LTQxZjY4NjY3OTRkMC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.N1lmk2PAUvXS_mZ9o6zwJVmcr1YVXrLCMg1_cFxZ3Jk" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djzpsm5-9d226eab-eabe-4a5b-9385-41f6866794d0.png/v1/fill/w_1227,h_651,q_70,strp/capture_by_itsharshitgoat_djzpsm5-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjgwIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanpwc201LTlkMjI2ZWFiLWVhYmUtNGE1Yi05Mzg1LTQxZjY4NjY3OTRkMC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.N1lmk2PAUvXS_mZ9o6zwJVmcr1YVXrLCMg1_cFxZ3Jk" alt="Macncheese project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Macncheese</h3>
@@ -2916,9 +2904,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djx8yxq-63b5393e-c32d-4079-b962-e3fee7d7db74.png/v1/fill/w_1256,h_636,q_70,strp/capture_by_itsharshitgoat_djx8yxq-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjQ5IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kang4eXhxLTYzYjUzOTNlLWMzMmQtNDA3OS1iOTYyLWUzZmVlN2Q3ZGI3NC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.dLZpZDhy1M9gDioXe_r9u8NiUFKyrfn_Mcb2YMzIk48" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djx8yxq-63b5393e-c32d-4079-b962-e3fee7d7db74.png/v1/fill/w_1256,h_636,q_70,strp/capture_by_itsharshitgoat_djx8yxq-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjQ5IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kang4eXhxLTYzYjUzOTNlLWMzMmQtNDA3OS1iOTYyLWUzZmVlN2Q3ZGI3NC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.dLZpZDhy1M9gDioXe_r9u8NiUFKyrfn_Mcb2YMzIk48" alt="Project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">WebOS</h3>
@@ -2954,9 +2942,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7w7fp-d6b2e924-d401-4a19-aa89-0964d10d781b.png/v1/fill/w_1280,h_592,q_80,strp/capture_by_itsharshitgoat_dk7w7fp-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTkyIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3N2ZwLWQ2YjJlOTI0LWQ0MDEtNGExOS1hYTg5LTA5NjRkMTBkNzgxYi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.3BOrl3jNzftya3Gb1Yb7RLZ43_dP2STd-fcP37huYbQ" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk7w7fp-d6b2e924-d401-4a19-aa89-0964d10d781b.png/v1/fill/w_1280,h_592,q_80,strp/capture_by_itsharshitgoat_dk7w7fp-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTkyIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazd3N2ZwLWQ2YjJlOTI0LWQ0MDEtNGExOS1hYTg5LTA5NjRkMTBkNzgxYi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.3BOrl3jNzftya3Gb1Yb7RLZ43_dP2STd-fcP37huYbQ" alt="T AI project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">T AI</h3>
@@ -2992,7 +2980,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/djya8um-f0bdfcdf-9560-4248-a534-6762b85bfcc6.png/v1/fill/w_1259,h_635,q_70,strp/capture_by_itsharshitgoat_djya8um-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjQ2IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kanlhOHVtLWYwYmRmY2RmLTk1NjAtNDI0OC1hNTM0LTY3NjJiODViZmNjNi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.9SjhkezfEwJfcV36z_9AEqXmk0UlVAt9F_YlZqs-TPY" alt="Project 3" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
@@ -3030,9 +3018,9 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 
 <div class="flip-card animate-card delay-8">
       <div class="flip-card-inner">
-        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+        <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
 
-        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdko3-0e2a0480-1b25-4cb8-9162-b77412667afa.png/v1/fill/w_1247,h_641,q_70,strp/screenshot_2025_09_02_013847_by_itsharshitgoat_dkgdko3-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjU4IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dka28zLTBlMmEwNDgwLTFiMjUtNGNiOC05MTYyLWI3NzQxMjY2N2FmYS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.RGH9cq5lLotV6jgBNbgZi-fueLbUJQwEfRuqbNZiTlg" alt="Project 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dkgdko3-0e2a0480-1b25-4cb8-9162-b77412667afa.png/v1/fill/w_1247,h_641,q_70,strp/screenshot_2025_09_02_013847_by_itsharshitgoat_dkgdko3-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjU4IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9ka2dka28zLTBlMmEwNDgwLTFiMjUtNGNiOC05MTYyLWI3NzQxMjY2N2FmYS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.RGH9cq5lLotV6jgBNbgZi-fueLbUJQwEfRuqbNZiTlg" alt="Retrot project screenshot" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Retrot</h3>
@@ -3042,7 +3030,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
             <span class="md:hidden">View Website</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
           </a>
-        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Retro Harshit">
+        <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white text-primary flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-gray-100 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="Idea behind Retrot">
           <i class="ri-lightbulb-line text-lg"></i>
         </button>
       </div>
@@ -3071,7 +3059,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
   <!-- Load More Container -->
   <div id="projects-load-more-container" class="absolute bottom-0 left-0 right-0 h-64 flex items-end justify-center pb-8 z-20 w-full transition-opacity duration-500 rounded-b-3xl" style="background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.95) 100%); pointer-events: none;">
     <div style="pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="mb-2 hover:scale-105 transition-transform duration-300">
-      <button id="load-more-btn" onclick="loadMoreProjects()" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="flex items-center gap-2 px-8 py-4 md:px-6 md:py-3 bg-[#00aaff]/15 backdrop-blur-2xl border border-[#00aaff]/30 shadow-[0_8px_32px_rgba(0,170,255,0.15)] rounded-full hover:bg-[#00aaff]/25 transition-all hover:shadow-[0_8px_32px_rgba(0,170,255,0.25)] text-[#0059b2] text-base font-bold pointer-events-auto cursor-pointer group relative z-30">
+      <button id="load-more-btn" onclick="loadMoreProjects()" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="flex items-center gap-2 px-8 py-4 md:px-6 md:py-3 bg-[#00aaff]/15 backdrop-blur-2xl border border-[#00aaff]/30 shadow-[0_8px_32px_rgba(0,170,255,0.15)] hover:shadow-[0_8px_32px_rgba(0,170,255,0.25)] rounded-full hover:bg-[#00aaff]/25 transition-all hover:text-[#0059b2] text-base font-bold pointer-events-auto cursor-pointer group relative z-30">
         <span>Load More</span>
         <i class="ri-arrow-down-line group-hover:translate-y-1 transition-transform duration-300"></i>
       </button>
@@ -3094,14 +3082,17 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
   <div class="overflow-hidden px-8 -mx-8 py-12 -my-12" style="width: calc(100% + 4rem); -webkit-mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent);">
     <div id="blog-track" class="flex gap-4 md:gap-8 transition-transform duration-500 ease-in-out relative z-10">
   <!-- Blog 4 -->
-  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-z duration-300">
+  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-all duration-300">
     <div class="flip-card-inner">
-      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
         <img src="https://images.unsplash.com/photo-1739296408127-b6cc9c5c094b?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGhhbG8lMjBlZmZlY3R8ZW58MHx8MHx8fDA%3D" alt="Blog 4" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">it's been a while</h3>
           <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
+            <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-white/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="View summary" aria-label="View summary">
+              <i class="ri-flip-horizontal-line text-lg"></i>
+            </button>
             <button onclick="openModal('modal4')" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
             <span class="md:hidden">Read More</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
@@ -3131,6 +3122,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
                 <span class="reaction-count">0</span>
               </div>
               <div class="reaction-item" data-emoji="smile">
+                <img src="https://em-content.zobj.net/source/microsoft/379/smiling-face-with-smiling-eyes_1f60a.png" alt="Smile" loading="lazy">
                 <span class="reaction-count">0</span>
               </div>
             </div>
@@ -3143,14 +3135,17 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
     </div>
   </div>
   <!-- Blog 1 -->
-  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-z duration-300">
+  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-all duration-300">
     <div class="flip-card-inner">
-      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk0ehre-1a67b68a-c112-48a8-b4e6-ea1fa7da3341.png/v1/fill/w_1280,h_612,q_80,strp/capture_by_itsharshitgoat_dk0ehre-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjEyIiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazBlaHJlLTFhNjdiNjhhLWMxMTItNDhhOC1iNGU2LWVhMWZhN2RhMzM0MS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.51TTgY61wC4lWuoA2cOrefeVR8zMp_L85TPdf_TufPc" alt="Blog 1" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">Think AI is Cool</h3>
           <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
+            <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-white/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="View summary" aria-label="View summary">
+              <i class="ri-flip-horizontal-line text-lg"></i>
+            </button>
             <button onclick="openModal('modal1')" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
             <span class="md:hidden">Read More</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
@@ -3179,6 +3174,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
                 <span class="reaction-count">0</span>
               </div>
               <div class="reaction-item" data-emoji="smile">
+                <img src="https://em-content.zobj.net/source/microsoft/379/smiling-face-with-smiling-eyes_1f60a.png" alt="Smile" loading="lazy">
                 <span class="reaction-count">0</span>
               </div>
             </div>
@@ -3191,14 +3187,17 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
     </div>
   </div>
   <!-- Blog 2 -->
-  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-z duration-300">
+  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-all duration-300">
     <div class="flip-card-inner">
-      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
         <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dk08iev-bc408b68-ddd6-4a9a-9cd0-f82fec6b4146.png/v1/fill/w_1280,h_605,q_80,strp/capture_by_itsharshitgoat_dk08iev-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjA1IiwicGF0aCI6IlwvZlwvNWVhZjBjNTUtYTljZC00MzcxLTg2MDAtNjk2ZjYyNDhiNjdhXC9kazA4aWV2LWJjNDA4YjY4LWRkZDYtNGE5YS05Y2QwLWY4MmZlYzZiNDE0Ni5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.32Yz4yhsoFXSOz_KPXB_HWfwavGbTC6lmFIIHfGnGYo" alt="Blog 2" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">How Human think</h3>
           <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
+            <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-white/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="View summary" aria-label="View summary">
+              <i class="ri-flip-horizontal-line text-lg"></i>
+            </button>
             <button onclick="openModal('modal2')" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
             <span class="md:hidden">Read More</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
@@ -3227,6 +3226,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
                 <span class="reaction-count">0</span>
               </div>
               <div class="reaction-item" data-emoji="smile">
+                <img src="https://em-content.zobj.net/source/microsoft/379/smiling-face-with-smiling-eyes_1f60a.png" alt="Smile" loading="lazy">
                 <span class="reaction-count">0</span>
               </div>
             </div>
@@ -3239,14 +3239,17 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
     </div>
   </div>
   <!-- Blog 3 -->
-  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-z duration-300">
+  <div class="flip-card animate-card delay-8 flex-none w-full md:w-[calc(33.333%-1.333rem)] h-[400px] relative z-10 hover:z-50 transition-all duration-300">
     <div class="flip-card-inner">
-      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)]">
+      <div class="flip-card-front bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] border border-white/20 relative transition-all duration-300 hover:-translate-y-2">
         <img src="https://img.freepik.com/free-photo/3d-rendering-kid-holding-brain_23-2150723106.jpg?t=st=1745911409~exp=1745915009~hmac=5d0809d835bf79601d8718bdde995b24433bc186b95d676d0fcede3ad06026c2&w=740" alt="Blog 3" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-0"></div>
         <div class="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col md:flex-row md:justify-between md:items-center justify-end">
           <h3 class="font-helvetica text-xl font-bold text-white mb-3 md:mb-0 text-center md:text-left">What I Am Doing</h3>
           <div class="flex items-center justify-center gap-3 mt-1 md:mt-0 shrink-0">
+            <button onclick="flipCard(this, event)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shadow-md hover:bg-yellow-400 hover:text-white hover:border-yellow-400 border border-white/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.8)] hover:scale-110 shrink-0" title="View summary" aria-label="View summary">
+              <i class="ri-flip-horizontal-line text-lg"></i>
+            </button>
             <button onclick="openModal('modal3')" class="!rounded-button bg-primary text-white px-6 py-2 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center md:px-0 md:w-10 md:h-10 md:rounded-full group">
             <span class="md:hidden">Read More</span>
             <i class="ri-arrow-right-up-line hidden md:block text-xl transition-transform duration-300 group-hover:rotate-45"></i>
@@ -3275,6 +3278,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
                 <span class="reaction-count">0</span>
               </div>
               <div class="reaction-item" data-emoji="smile">
+                <img src="https://em-content.zobj.net/source/microsoft/379/smiling-face-with-smiling-eyes_1f60a.png" alt="Smile" loading="lazy">
                 <span class="reaction-count">0</span>
               </div>
             </div>
@@ -3288,7 +3292,6 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
   </div>
     </div>
   </div>
-</div>
 </div>
 </div>
 </section>
@@ -3334,12 +3337,15 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 </div>
 </div>
 <div>
-<textarea id="message" name="message" rows="5" placeholder="Message" class="w-full px-4 py-3 bg-white/60 backdrop-blur-sm border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-lg transition-all duration-300 placeholder-gray-500 font-medium" required></textarea>
+<div class="relative">
+<textarea id="message" name="message" rows="5" placeholder="Message" class="w-full px-4 py-3 pr-10 bg-white/60 backdrop-blur-sm border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-lg transition-all duration-300 placeholder-gray-500 font-medium" required></textarea>
+<div id="message-error" class="hidden absolute right-3 top-4 text-red-500 text-xl pointer-events-none"><i class="ri-error-warning-line"></i></div>
+</div>
 </div>
 
 <button type="submit" id="submit-btn" class="!rounded-button bg-primary text-white px-8 py-3 font-medium hover:bg-primary/90 transition-colors whitespace-nowrap w-full relative group">
 <span id="btn-text">Send Message</span>
-<i id="btn-spinner" class="ri-loader-4-line animate-spin absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden text-xl"></i>
+<span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"><i id="btn-spinner" class="ri-loader-4-line inline-block animate-spin hidden text-xl"></i></span>
 </button>
 <div id="form-success" class="hidden mt-4 p-4 bg-green-100/90 backdrop-blur-sm text-green-700 rounded-xl flex items-center justify-center gap-2 font-medium border border-green-200">
 <i class="ri-checkbox-circle-line text-xl"></i> Message sent successfully!
@@ -3349,24 +3355,24 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 </div>
 </form>
 <div class="mt-12 flex justify-center relative z-[60]">
-  <div id="social-pill" class="bg-white/60 backdrop-blur-sm rounded-full px-3 md:px-6 py-1.5 md:py-2 shadow-lg border border-white/20 flex items-center gap-3 md:gap-6 transition-transform duration-300 select-none">
-    <a href="https://www.reddit.com/user/itsharshitgoat" class="text-gray-600 hover:text-primary transition-colors">
+  <div id="social-pill" class="bg-white/60 backdrop-blur-sm rounded-full px-3 md:px-6 py-1.5 md:py-2 shadow-lg border border-white/20 flex items-center gap-3 md:gap-6 transition-transform duration-300 select-none max-w-full overflow-x-auto">
+    <a href="https://www.reddit.com/user/itsharshitgoat" class="text-gray-600 hover:text-primary transition-colors shrink-0">
       <i class="ri-reddit-line text-xl md:text-2xl"></i>
     </a>
-    <div class="w-px h-4 md:h-6 bg-gray-300"></div>
-    <a href="https://www.instagram.com/itsharshitgoat/" class="text-gray-600 hover:text-primary transition-colors">
+    <div class="w-px h-4 md:h-6 bg-gray-300 shrink-0"></div>
+    <a href="https://www.instagram.com/itsharshitgoat/" class="text-gray-600 hover:text-primary transition-colors shrink-0">
       <i class="ri-instagram-line text-xl md:text-2xl"></i>
     </a>
-    <div class="w-px h-4 md:h-6 bg-gray-300"></div>
-    <a href="https://bsky.app/profile/itsharshitgoat.bsky.social" class="text-gray-600 hover:text-primary transition-colors">
+    <div class="w-px h-4 md:h-6 bg-gray-300 shrink-0"></div>
+    <a href="https://bsky.app/profile/itsharshitgoat.bsky.social" class="text-gray-600 hover:text-primary transition-colors shrink-0">
       <i class="ri-bluesky-line text-xl md:text-2xl"></i>
     </a>
-    <div class="w-px h-4 md:h-6 bg-gray-300"></div>
-    <a href="https://www.linkedin.com/in/harshit-prasad-833986370/" class="text-gray-600 hover:text-primary transition-colors">
-      <i class="ri-linkedin-box-line text-2xl"></i>
+    <div class="w-px h-4 md:h-6 bg-gray-300 shrink-0"></div>
+    <a href="https://www.linkedin.com/in/harshit-prasad-833986370/" class="text-gray-600 hover:text-primary transition-colors shrink-0">
+      <i class="ri-linkedin-box-line text-xl md:text-2xl"></i>
     </a>
-    <div class="w-px h-4 md:h-6 bg-gray-300"></div>
-    <a href="https://x.com/itsharshitgoat" class="text-gray-600 hover:text-primary transition-colors">
+    <div class="w-px h-4 md:h-6 bg-gray-300 shrink-0"></div>
+    <a href="https://x.com/itsharshitgoat" class="text-gray-600 hover:text-primary transition-colors shrink-0">
       <i class="ri-twitter-x-line text-xl md:text-2xl"></i>
     </a>
   </div>
@@ -3398,7 +3404,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 <h3>Think AI is Cool</h3>
 <p>Artificial Intelligence has already revolutionized many aspects of our lives, from self-driving cars to personalized recommendations. But we're just scratching the surface. The AI of tomorrow isn't limited by rigid programming and massive datasets. Enter Ehari, an AI designed to learn organically, think critically, and make decisions independently.</p>
 <p>I'm building Ehari from the ground up, creating an AI that learns like a child—through experience, imagination, and simulation. Equipped with Airanex Mind, Ehari will evaluate every task and ensure it aligns with ethical guidelines. Nex Security will act as her moral compass, preventing her from taking harmful actions.</p>
-<p><a href="https://www.notion.so/AI-That-Learns-Like-Humans-21b6b9a5a52d8090bcc0d22955fd3b32?source=copy_link" target="_blank" rel="noopener noreferrer"><button class="bg-primary text-white px-5 py-2 font-medium rounded-lg transition-all duration-300 hover:bg-blue-700">Read on Notion</button></a></p>
+<p><a href="https://www.notion.so/AI-That-Learns-Like-Humans-21b6b9a5a52d8090bcc0d22955fd3b32?source=copy_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-primary text-white px-5 py-2 font-medium rounded-lg transition-all duration-300 hover:bg-blue-700">Read on Notion</a></p>
 </div>
 </div>
 <div id="modal2" class="modal">
@@ -3406,7 +3412,7 @@ class="absolute inset-0 w-full h-full object-cover transition-transform duration
 <span class="modal-close" onclick="closeModal('modal2')">×</span>
 <h3>How Human think</h3>
 <p>Observe how humans, especially from different backgrounds and experiences, identify and classify everyday objects and symbols. This research explores the fascinating ways our minds process, categorize, and assign meaning to the world around us. By understanding these patterns, we can design smarter AI and more intuitive interfaces that align with natural human thinking.</p>
-<p><a href="https://www.notion.so/How-Humans-Think-21a6b9a5a52d801e9758e48cc27c14f8?source=copy_link" target="_blank" rel="noopener noreferrer"><button class="bg-primary text-white px-5 py-2 font-medium rounded-lg transition-all duration-300 hover:bg-blue-700">Read on Notion</button></a></p>
+<p><a href="https://www.notion.so/How-Humans-Think-21a6b9a5a52d801e9758e48cc27c14f8?source=copy_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-primary text-white px-5 py-2 font-medium rounded-lg transition-all duration-300 hover:bg-blue-700">Read on Notion</a></p>
 </div>
 </div>
 <div id="modal3" class="modal">
@@ -3606,7 +3612,9 @@ document.addEventListener('DOMContentLoaded', function() {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
       const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#' || !targetId.startsWith('#')) return;
       const targetElement = document.querySelector(targetId);
+      if (!targetElement) return;
       const navEl = document.querySelector('nav');
       let navHeight = navEl ? navEl.offsetHeight : 0;
       // On small screens the nav can wrap or be taller; add a small extra offset
@@ -3639,25 +3647,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (heroUpdatedPill) heroUpdatedPill.classList.remove('opacity-0', 'translate-y-4');
   }, 1200);
 
-  // Mobile menu toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const hamburgerMenu = document.querySelector('.hamburger-menu');
-  if (menuToggle && mobileMenu && hamburgerMenu) {
-    menuToggle.addEventListener('click', function() {
-      mobileMenu.classList.toggle('hidden');
-      hamburgerMenu.classList.toggle('active');
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        hamburgerMenu.classList.remove('active');
-      });
-    });
-  }
-
   // Scroll progress and active nav
-  const progressBar = document.getElementById('progress-indicator');
   const navLinks = document.querySelectorAll('.nav-link');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
@@ -3666,28 +3656,37 @@ document.addEventListener('DOMContentLoaded', function() {
     if (isNavUpdating) return;
     isNavUpdating = true;
     requestAnimationFrame(() => {
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight - windowHeight;
-      const scrolled = window.scrollY;
-      const progress = (scrolled / documentHeight) * 100;
-      if (progressBar) progressBar.style.width = `${progress}%`;
+      const midpoint = window.innerHeight / 2;
+      const sections = Array.from(navLinks)
+        .map(link => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return null;
+          const section = document.querySelector(href);
+          return section ? { link, href, section } : null;
+        })
+        .filter(Boolean);
 
-      const current = Array.from(navLinks).find(link => {
-        const sectionId = link.getAttribute('href');
-        if (!sectionId || !sectionId.startsWith('#')) return false;
-        const section = document.querySelector(sectionId);
-        if (!section) return false;
+      // Prefer the section under the midpoint; if it lands in a gap or on the
+      // footer, keep the closest section already passed active instead of
+      // clearing everything and freezing the nav blob.
+      let currentEntry = sections.find(({ section }) => {
         const rect = section.getBoundingClientRect();
-        return rect.top <= windowHeight/2 && rect.bottom >= windowHeight/2;
+        return rect.top <= midpoint && rect.bottom >= midpoint;
       });
+      if (!currentEntry) {
+        currentEntry = sections
+          .filter(({ section }) => section.getBoundingClientRect().top <= midpoint)
+          .pop() || sections[0];
+      }
+      const current = currentEntry && currentEntry.link;
 
       navLinks.forEach(link => link.classList.remove('active'));
       mobileNavLinks.forEach(link => link.classList.remove('active'));
 
       if (current) {
         current.classList.add('active');
-        const href = current.getAttribute('href');
-        const mobileCurrent = Array.from(mobileNavLinks).find(link => link.getAttribute('href') === href);
+        const mobileCurrent = Array.from(mobileNavLinks)
+          .find(link => link.getAttribute('href') === currentEntry.href);
         if (mobileCurrent) mobileCurrent.classList.add('active');
 
         // Update blobs if not hovering
@@ -3699,7 +3698,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const mobileContainer = document.getElementById('mobile-nav-container');
         const mobileBlob = document.getElementById('mobile-nav-blob');
-        if (mobileContainer && mobileBlob && !mobileContainer.matches(':hover')) {
+        if (mobileContainer && mobileBlob && mobileCurrent && !mobileContainer.matches(':hover')) {
           moveBlobToElement(mobileBlob, mobileContainer, mobileCurrent);
         }
       }
@@ -3726,13 +3725,20 @@ document.addEventListener('DOMContentLoaded', function() {
     items.forEach(el => el.classList.add('reveal-pending'));
 
     const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => {
+          if (a.target.parentNode !== b.target.parentNode) return 0;
+          return Array.prototype.indexOf.call(a.target.parentNode.children, a.target) -
+                 Array.prototype.indexOf.call(b.target.parentNode.children, b.target);
+        });
+      const groupIndex = new Map();
+
+      visible.forEach(entry => {
         const el = entry.target;
-        const pendingSiblings = el.parentNode
-          ? Array.prototype.filter.call(el.parentNode.children, c => c.classList.contains('reveal-pending'))
-          : [];
-        const index = Math.max(0, pendingSiblings.indexOf(el));
+        const parent = el.parentNode || el;
+        const index = groupIndex.get(parent) || 0;
+        groupIndex.set(parent, index + 1);
         el.style.transitionDelay = Math.min(index * 0.12, 0.6).toFixed(2) + 's';
         el.classList.remove('reveal-pending');
         el.classList.add('reveal-play');
@@ -3751,44 +3757,73 @@ document.addEventListener('DOMContentLoaded', function() {
   setTimeout(initializeAnimations, 100);
 
   // Modal Functions
+  function restoreBodyOverflow() {
+    const modalOpen = Array.prototype.some.call(document.querySelectorAll('.modal'), modal => modal.style.display === 'flex');
+    const certModal = document.getElementById('cert-modal');
+    const certOpen = !!(certModal && certModal.style.display === 'flex' && !certModal.classList.contains('pointer-events-none'));
+    document.body.style.overflow = (modalOpen || certOpen) ? 'hidden' : '';
+  }
+
   window.openModal = function(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
+      restoreBodyOverflow();
     }
   };
   window.closeModal = function(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
       modal.style.display = 'none';
-      document.body.style.overflow = 'auto';
+      restoreBodyOverflow();
     }
   };
   document.querySelectorAll('.modal').forEach(modal => {
     modal.addEventListener('click', function(e) {
       if (e.target === this) {
         this.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        restoreBodyOverflow();
       }
     });
   });
 
   // Reaction System
-  const reactionData = JSON.parse(localStorage.getItem('reactionData')) || {
+  const defaultReactionData = {
     blog1: { heart: 0, rocket: 0, smile: 0 },
     blog2: { heart: 0, rocket: 0, smile: 0 },
     blog3: { heart: 0, rocket: 0, smile: 0 },
     blog4: { heart: 0, rocket: 0, smile: 0 }
   };
+  let reactionData = { ...defaultReactionData };
+  try {
+    const savedReactionData = JSON.parse(localStorage.getItem('reactionData'));
+    if (savedReactionData && typeof savedReactionData === 'object') {
+      Object.keys(defaultReactionData).forEach(blogId => {
+        const savedBlog = savedReactionData[blogId];
+        reactionData[blogId] = { ...defaultReactionData[blogId] };
+        if (savedBlog && typeof savedBlog === 'object') {
+          Object.keys(defaultReactionData[blogId]).forEach(emoji => {
+            const value = Number(savedBlog[emoji]);
+            if (Number.isFinite(value) && value >= 0) reactionData[blogId][emoji] = value;
+          });
+        }
+      });
+    }
+  } catch (_) {
+    reactionData = { ...defaultReactionData };
+  }
 
   function updateReactionCounts() {
     document.querySelectorAll('.reaction-container').forEach(container => {
       const blogId = container.getAttribute('data-blog-id');
+      const blogReactions = reactionData[blogId];
+      if (!blogReactions) return;
       container.querySelectorAll('.reaction-item').forEach(item => {
         const emoji = item.getAttribute('data-emoji');
         const countElement = item.querySelector('.reaction-count');
-        countElement.textContent = reactionData[blogId][emoji];
+        if (countElement && Object.prototype.hasOwnProperty.call(blogReactions, emoji)) {
+          countElement.textContent = blogReactions[emoji];
+        }
       });
     });
   }
@@ -3797,8 +3832,11 @@ document.addEventListener('DOMContentLoaded', function() {
     item.addEventListener('click', function() {
       const blogId = this.closest('.reaction-container').getAttribute('data-blog-id');
       const emoji = this.getAttribute('data-emoji');
+      if (!reactionData[blogId] || !Object.prototype.hasOwnProperty.call(reactionData[blogId], emoji)) return;
       reactionData[blogId][emoji]++;
-      localStorage.setItem('reactionData', JSON.stringify(reactionData));
+      try {
+        localStorage.setItem('reactionData', JSON.stringify(reactionData));
+      } catch (_) {}
       updateReactionCounts();
     });
   });
@@ -3816,8 +3854,10 @@ document.addEventListener('DOMContentLoaded', function() {
   if (contactForm) {
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
     const nameError = document.getElementById('name-error');
     const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
 
     nameInput.addEventListener('input', function() {
         if (this.value.trim()) {
@@ -3834,6 +3874,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    messageInput.addEventListener('input', function() {
+        if (this.value.trim()) {
+            this.classList.remove('input-error-glow');
+            messageError.classList.add('hidden');
+        }
+    });
+
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -3843,8 +3890,10 @@ document.addEventListener('DOMContentLoaded', function() {
       // Reset errors
       nameError.classList.add('hidden');
       emailError.classList.add('hidden');
+      messageError.classList.add('hidden');
       nameInput.classList.remove('input-error-glow');
       emailInput.classList.remove('input-error-glow');
+      messageInput.classList.remove('input-error-glow');
 
       if (!nameInput.value.trim()) {
         nameError.classList.remove('hidden');
@@ -3859,6 +3908,12 @@ document.addEventListener('DOMContentLoaded', function() {
         isValid = false;
       }
 
+      if (!messageInput.value.trim()) {
+        messageError.classList.remove('hidden');
+        messageInput.classList.add('input-error-glow');
+        isValid = false;
+      }
+
       if (!isValid) return;
 
       // Update UI to loading state
@@ -3869,8 +3924,10 @@ document.addEventListener('DOMContentLoaded', function() {
       formError.classList.add('hidden');
 
       const formData = new FormData(this);
+      let didRedirect = false;
+      const submitUrl = this.action.replace(/^https?:\/\/formsubmit\.co\/(?!ajax\/)/, match => match + 'ajax/');
 
-      fetch(this.action, {
+      fetch(submitUrl, {
         method: 'POST',
         body: formData,
         headers: {
@@ -3878,7 +3935,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       })
       .then(response => {
-        if (response.ok) {
+        if (!response.ok) throw new Error('FormSubmit rejected the request');
+        return response.json();
+      })
+      .then(data => {
+        if (String(data && data.success) === 'true') {
+          didRedirect = true;
           formSuccess.classList.remove('hidden');
           contactForm.reset();
           // Redirect to VIP thanks page after short delay
@@ -3893,6 +3955,7 @@ document.addEventListener('DOMContentLoaded', function() {
         formError.classList.remove('hidden');
       })
       .finally(() => {
+        if (didRedirect) return;
         // Restore UI
         submitBtn.disabled = false;
         btnText.classList.remove('opacity-0');
@@ -3901,6 +3964,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   // Certification Modal Functions
+  let certModalCloseTimer = null;
+
   window.openCertModal = function(imgSrc, title, desc) {
     const modal = document.getElementById('cert-modal');
     const modalImg = document.getElementById('modal-cert-img');
@@ -3908,6 +3973,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalDesc = document.getElementById('modal-cert-desc');
 
     if (modal && modalImg) {
+      if (certModalCloseTimer) {
+        clearTimeout(certModalCloseTimer);
+        certModalCloseTimer = null;
+      }
       modalImg.src = imgSrc;
       modalTitle.textContent = title;
       modalDesc.textContent = desc;
@@ -3925,13 +3994,14 @@ document.addEventListener('DOMContentLoaded', function() {
         content.classList.add('scale-100');
       }
 
-      document.body.style.overflow = 'hidden';
+      restoreBodyOverflow();
     }
   };
 
   window.closeCertModal = function() {
     const modal = document.getElementById('cert-modal');
     if (modal) {
+      if (certModalCloseTimer) clearTimeout(certModalCloseTimer);
       modal.classList.remove('opacity-100');
       modal.classList.add('opacity-0', 'pointer-events-none');
 
@@ -3941,9 +4011,10 @@ document.addEventListener('DOMContentLoaded', function() {
         content.classList.add('scale-95');
       }
 
-      setTimeout(() => {
+      certModalCloseTimer = setTimeout(() => {
         modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        certModalCloseTimer = null;
+        restoreBodyOverflow();
       }, 300);
     }
   };
@@ -4032,9 +4103,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let currentSong = '';
+    let currentArtist = '';
+    let currentIsLastListened = false;
+    let updateTimer = null;
+
+    function setNowPlayingMeta(isLastListened, hasArtist) {
+        if (npStatus) npStatus.classList.toggle('hidden', !isLastListened);
+        if (eqAnimation) eqAnimation.classList.toggle('hidden', isLastListened);
+        if (npArtist) npArtist.style.display = hasArtist ? 'block' : 'none';
+        if (npBullet) npBullet.style.display = hasArtist ? 'block' : 'none';
+        if (npIcon) npIcon.style.display = hasArtist ? 'block' : 'none';
+    }
 
     function updateContent(song, artist, isLastListened, url) {
-        if (song === currentSong && isLastListened === (npStatus && !npStatus.classList.contains('hidden'))) return;
+        if (song === currentSong && artist === currentArtist && isLastListened === currentIsLastListened) return;
 
         const contentContainer = document.querySelector('#now-playing-pill .flex.items-center.gap-1');
         if (contentContainer) {
@@ -4043,19 +4125,16 @@ document.addEventListener('DOMContentLoaded', () => {
             contentContainer.classList.add('np-content-fade');
         }
 
-        setTimeout(() => {
-            if (isLastListened) {
-                if (npStatus) npStatus.classList.remove('hidden');
-                if (eqAnimation) eqAnimation.classList.add('hidden');
-            } else {
-                if (npStatus) npStatus.classList.add('hidden');
-                if (eqAnimation) eqAnimation.classList.remove('hidden');
-            }
-
+        setNowPlayingMeta(isLastListened, !!artist);
+        if (updateTimer) clearTimeout(updateTimer);
+        updateTimer = setTimeout(() => {
             npSong.textContent = song;
             npArtist.textContent = artist;
             lastfmLink.href = url;
             currentSong = song;
+            currentArtist = artist;
+            currentIsLastListened = isLastListened;
+            updateTimer = null;
         }, 400);
     }
 
@@ -4066,22 +4145,25 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Add cache busting timestamp
             const response = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&format=json&limit=1&_=${Date.now()}`);
+            if (!response.ok) throw new Error(`Last.fm request failed: ${response.status}`);
             const data = await response.json();
+            if (data.error) throw new Error(data.message || 'Last.fm API error');
 
-            if (data.recenttracks && data.recenttracks.track && data.recenttracks.track.length > 0) {
-                const track = data.recenttracks.track[0];
+            const tracks = data.recenttracks && data.recenttracks.track
+                ? (Array.isArray(data.recenttracks.track) ? data.recenttracks.track : [data.recenttracks.track])
+                : [];
+            if (tracks.length > 0) {
+                const track = tracks[0];
                 const isPlaying = track['@attr'] && track['@attr'].nowplaying === 'true';
-                const fullArtist = track.artist['#text'];
-                const firstArtist = fullArtist.split(/,|&/)[0].trim();
-                const songName = track.name;
-                const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(songName)}`;
+                const fullArtist = track.artist?.['#text'] || 'Unknown Artist';
+                const firstArtist = fullArtist.split(/[,/&]/)[0].trim() || fullArtist.trim();
+                const songName = track.name || 'Unknown Track';
+                const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(`${songName} ${firstArtist}`.trim())}`;
 
                 if (isPlaying) {
                     updateContent(songName, firstArtist, false, spotifySearchUrl);
                     eqAnimation.classList.remove('paused');
-                    if (npArtist) npArtist.style.display = 'block';
-                    if (npBullet) npBullet.style.display = 'block';
-                    if (npIcon) npIcon.style.display = 'block';
+                    setNowPlayingMeta(false, !!firstArtist);
                 } else {
                     showNotPlaying(track);
                 }
@@ -4097,21 +4179,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function showNotPlaying(track = null) {
         if (track) {
-            const fullArtist = track.artist['#text'];
-            const firstArtist = fullArtist.split(/,|&/)[0].trim();
-            const songName = track.name;
-            const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(songName)}`;
+            const fullArtist = track.artist?.['#text'] || 'Unknown Artist';
+            const firstArtist = fullArtist.split(/[,/&]/)[0].trim() || fullArtist.trim();
+            const songName = track.name || 'Unknown Track';
+            const spotifySearchUrl = `https://open.spotify.com/search/${encodeURIComponent(`${songName} ${firstArtist}`.trim())}`;
 
             updateContent(songName, firstArtist, true, spotifySearchUrl);
-            if (npArtist) npArtist.style.display = 'block';
-            if (npBullet) npBullet.style.display = 'block';
-            if (npIcon) npIcon.style.display = 'block';
+            setNowPlayingMeta(true, !!firstArtist);
         } else {
-            updateContent("Haven't listened to anything lately", "", false, "https://open.spotify.com");
-            if (npStatus) npStatus.classList.add('hidden');
-            if (npArtist) npArtist.style.display = 'none';
-            if (npBullet) npBullet.style.display = 'none';
-            if (npIcon) npIcon.style.display = 'none';
+            updateContent("Haven't listened to anything lately", "", true, "https://open.spotify.com");
+            setNowPlayingMeta(true, false);
         }
         if (eqAnimation) {
             eqAnimation.classList.add('paused');
@@ -4120,18 +4197,13 @@ document.addEventListener('DOMContentLoaded', () => {
         showPill();
     }
 
-    function hidePill() {
-        if (isPillVisible) {
-            npPill.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-            npPill.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
-            isPillVisible = false;
-        }
-    }
-
     // Initial fetch and polling every 15 seconds
     if (LASTFM_USERNAME !== 'YOUR_USERNAME_HERE') {
         fetchNowPlaying();
         setInterval(fetchNowPlaying, 15000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) fetchNowPlaying();
+        });
     }
 
     // --- Scroll hiding logic for the pill ---
@@ -4250,6 +4322,7 @@ function setQuietState(newState) {
 function playQuietAscent() {
     if (isQuietSequencePlaying || quietState >= 3) return;
     isQuietSequencePlaying = true;
+    initAudio();
 
     // Go directly to the active state for a seamless, continuous CSS transition
     setQuietState(3);
@@ -4269,36 +4342,46 @@ function playQuietDescent() {
     }, 2000); // Wait for the 2s CSS transition to finish
 }
 
+function isNearTop() {
+    return window.scrollY <= 2;
+}
+
+function isOverlayControlOpen() {
+    const modalOpen = Array.prototype.some.call(
+        document.querySelectorAll('.modal'),
+        modal => modal.style.display === 'flex'
+    );
+    const certModal = document.getElementById('cert-modal');
+    const certOpen = !!(certModal && certModal.style.display === 'flex' &&
+        !certModal.classList.contains('pointer-events-none'));
+    return modalOpen || certOpen;
+}
+
 // Mouse Wheel Overscroll Detection
 window.addEventListener('wheel', (e) => {
+    if (isOverlayControlOpen()) return;
     const now = Date.now();
-    const atTop = window.scrollY === 0;
+    const overCards = !!(e.target && e.target.closest('#cards-container, #hell-cards-container'));
 
-    if (isQuietSequencePlaying) {
+    if (quietState >= 3 || isQuietSequencePlaying) {
         e.preventDefault();
+        if (quietState >= 3 && !isQuietSequencePlaying && e.deltaY > 40 &&
+            now - lastQuietScrollTime > intentCooldown) {
+            lastQuietScrollTime = now;
+            playQuietDescent();
+        }
         return;
     }
 
+    if (overCards) return;
+
     // Only detect overscroll if we are at the top of the page
-    if (atTop && now - lastQuietScrollTime > intentCooldown) {
-        if (e.deltaY < -40) {
-            // Upward overscroll (pushing past top)
-            if (quietState === 0) {
-                lastQuietScrollTime = now;
-                playQuietAscent();
-                e.preventDefault();
-            }
-        } else if (e.deltaY > 40 && quietState === 3) {
-            // Downward overscroll from Quiet Layer
+    if (isNearTop() && now - lastQuietScrollTime > intentCooldown && e.deltaY < -40) {
+        if (quietState === 0 && hellState === 0) {
             lastQuietScrollTime = now;
-            playQuietDescent();
+            playQuietAscent();
             e.preventDefault();
         }
-    }
-
-    // Prevent default scroll if active
-    if (quietState >= 3) {
-        e.preventDefault();
     }
 }, { passive: false });
 
@@ -4309,31 +4392,71 @@ window.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
+    if (isOverlayControlOpen()) return;
     const touchY = e.touches[0].clientY;
-    const deltaY = qTouchStartY - touchY; // Positive if dragging UP (scrolling down), Negative if dragging DOWN (scrolling up past top)
-    const atTop = window.scrollY === 0;
+    // Measure total travel since touchstart; resetting this per touchmove frame
+    // would only measure single-frame velocity and break normal swipes.
+    const deltaY = qTouchStartY - touchY; // Positive = dragging UP, Negative = dragging DOWN
     const now = Date.now();
+    const overCards = !!(e.target && e.target.closest('#cards-container, #hell-cards-container'));
 
-    if (isQuietSequencePlaying) {
+    if (quietState >= 3 || isQuietSequencePlaying) {
+        e.preventDefault();
+        // MobileCardStack owns vertical swipes on the cards; never exit from them.
+        if (overCards) return;
+        if (quietState >= 3 && !isQuietSequencePlaying && deltaY > 40 &&
+            now - lastQuietScrollTime > intentCooldown) {
+            lastQuietScrollTime = now;
+            qTouchStartY = touchY; // Require a fresh swipe for another exit.
+            playQuietDescent();
+        }
+        return;
+    }
+
+    if (overCards) return;
+
+    if (isNearTop() && now - lastQuietScrollTime > intentCooldown &&
+        deltaY < -40 && quietState === 0 && hellState === 0) {
+        lastQuietScrollTime = now;
+        qTouchStartY = touchY;
+        playQuietAscent();
+        e.preventDefault();
+    }
+}, { passive: false });
+
+window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (isOverlayControlOpen()) return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const now = Date.now();
+    const upKeys = ['ArrowUp', 'PageUp', 'Home'];
+    const downKeys = ['ArrowDown', 'PageDown', 'End', ' '];
+
+    if (isQuietSequencePlaying && (upKeys.includes(e.key) || downKeys.includes(e.key))) {
         e.preventDefault();
         return;
     }
 
-    if (atTop && now - lastQuietScrollTime > intentCooldown) {
-        if (deltaY < -40) { // Dragged down = upward scroll past top
-            if (quietState === 0) {
-                lastQuietScrollTime = now;
-                playQuietAscent();
-                e.preventDefault();
-            }
-        } else if (deltaY > 40 && quietState === 3) {
-            lastQuietScrollTime = now;
-            playQuietDescent();
-            e.preventDefault();
-        }
+    // Exit works from anywhere once Heaven is active.
+    if (quietState === 3 && downKeys.includes(e.key) &&
+        now - lastQuietScrollTime > intentCooldown) {
+        lastQuietScrollTime = now;
+        playQuietDescent();
+        e.preventDefault();
+        return;
     }
 
-    if (quietState >= 3) {
+    // Entry still requires being at the very top.
+    if (isNearTop() && now - lastQuietScrollTime > intentCooldown &&
+        upKeys.includes(e.key) && quietState === 0 && hellState === 0) {
+        lastQuietScrollTime = now;
+        playQuietAscent();
+        e.preventDefault();
+        return;
+    }
+
+    if (quietState >= 3 && (upKeys.includes(e.key) || downKeys.includes(e.key))) {
         e.preventDefault();
     }
 }, { passive: false });
@@ -4359,14 +4482,7 @@ function setHellState(newState) {
     }
 }
 
-function playHellAscent() {
-    if (isHellSequencePlaying || hellState >= 3) return;
-    isHellSequencePlaying = true;
-    setHellState(3);
-    setTimeout(() => {
-        isHellSequencePlaying = false;
-    }, 2000);
-}
+
 
 function playHellDescent() {
     if (isHellSequencePlaying || hellState === 0) return;
@@ -4381,6 +4497,20 @@ function playHellDescent() {
         if (span) span.innerText = 'SCROLL UP TO ESCAPE';
     }
 
+    setTimeout(() => {
+        isHellSequencePlaying = false;
+    }, 2000);
+}
+
+function playHellAscent() {
+    if (isHellSequencePlaying || hellState >= 3) return;
+    isHellSequencePlaying = true;
+    setHellState(3);
+    const indicator = document.getElementById('hell-scroll-indicator');
+    if (indicator) {
+        const span = indicator.querySelector('span');
+        if (span) span.innerText = 'SCROLL UP TO ESCAPE';
+    }
     setTimeout(() => {
         isHellSequencePlaying = false;
     }, 2000);
@@ -4417,32 +4547,65 @@ function handleHellBottomOverscroll(now, isTouch = false) {
     return false;
 }
 
-// Mouse Wheel — Bottom Overscroll
-window.addEventListener('wheel', (e) => {
+// Keyboard — Bottom Overscroll
+window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (isOverlayControlOpen()) return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    if (quietState >= 3) return;
     const now = Date.now();
-    const atBottom = isAtBottom();
+    const downKeys = ['ArrowDown', 'PageDown', 'End', ' '];
+    const upKeys = ['ArrowUp', 'PageUp', 'Home'];
 
-    if (isHellSequencePlaying) {
+    if (isHellSequencePlaying && (downKeys.includes(e.key) || upKeys.includes(e.key))) {
         e.preventDefault();
         return;
     }
 
-    if (atBottom && now - lastHellScrollTime > intentCooldown) {
-        if (e.deltaY > 40) {
-            // Downward overscroll past bottom
-            if (handleHellBottomOverscroll(now, false)) {
-                e.preventDefault();
-            }
-        } else if (e.deltaY < -40 && hellState === 3) {
-            // Upward scroll to leave Hell
-            lastHellScrollTime = now;
-            playHellDescent();
-            e.preventDefault();
-        }
+    // Exit works from anywhere once Hell is active.
+    if (hellState === 3 && upKeys.includes(e.key) &&
+        now - lastHellScrollTime > intentCooldown) {
+        lastHellScrollTime = now;
+        playHellDescent();
+        e.preventDefault();
+        return;
     }
 
-    if (hellState >= 3) {
+    // Entry still requires being at the very bottom.
+    if (isAtBottom() && now - lastHellScrollTime > intentCooldown &&
+        downKeys.includes(e.key) && hellState === 0 && quietState === 0) {
+        if (handleHellBottomOverscroll(now, false)) e.preventDefault();
+        return;
+    }
+
+    if (hellState >= 3 && (downKeys.includes(e.key) || upKeys.includes(e.key))) {
         e.preventDefault();
+    }
+}, { passive: false });
+
+// Mouse Wheel — Bottom Overscroll
+window.addEventListener('wheel', (e) => {
+    if (isOverlayControlOpen()) return;
+    const now = Date.now();
+    const overCards = !!(e.target && e.target.closest('#cards-container, #hell-cards-container'));
+
+    if (hellState >= 3 || isHellSequencePlaying) {
+        e.preventDefault();
+        if (hellState >= 3 && !isHellSequencePlaying && e.deltaY < -40 &&
+            now - lastHellScrollTime > intentCooldown) {
+            lastHellScrollTime = now;
+            playHellDescent();
+        }
+        return;
+    }
+
+    if (overCards) return;
+
+    if (isAtBottom() && now - lastHellScrollTime > intentCooldown && e.deltaY > 40) {
+        if (handleHellBottomOverscroll(now, false)) {
+            e.preventDefault();
+        }
     }
 }, { passive: false });
 
@@ -4453,33 +4616,46 @@ window.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
+    if (isOverlayControlOpen()) return;
     const touchY = e.touches[0].clientY;
-    const deltaY = hTouchStartY - touchY; // Positive = dragging UP (scroll content down)
-    const atBottom = isAtBottom();
+    // Keep the touchstart anchor so the threshold uses total swipe distance.
+    const deltaY = hTouchStartY - touchY; // Positive = dragging UP, Negative = dragging DOWN
     const now = Date.now();
+    const overCards = !!(e.target && e.target.closest('#cards-container, #hell-cards-container'));
 
-    if (isHellSequencePlaying) {
+    if (hellState >= 3 || isHellSequencePlaying) {
         e.preventDefault();
+        // MobileCardStack owns vertical swipes on the cards; never exit from them.
+        if (overCards) return;
+        if (hellState >= 3 && !isHellSequencePlaying && deltaY < -40 &&
+            now - lastHellScrollTime > intentCooldown) {
+            lastHellScrollTime = now;
+            hTouchStartY = touchY; // Require a fresh swipe for another exit.
+            playHellDescent();
+        }
         return;
     }
 
-    if (atBottom && now - lastHellScrollTime > intentCooldown) {
-        if (deltaY > 40) { // Dragged up = scrolling down past bottom
-            if (handleHellBottomOverscroll(now, true)) {
-                hTouchStartY = touchY; // Reset to require another swipe/drag
-                e.preventDefault();
-            }
-        } else if (deltaY < -40 && hellState === 3) {
-            lastHellScrollTime = now;
-            playHellDescent();
+    if (overCards) return;
+
+    if (isAtBottom() && now - lastHellScrollTime > intentCooldown && deltaY > 40) {
+        if (handleHellBottomOverscroll(now, true)) {
+            hTouchStartY = touchY; // Consume this gesture; require another swipe/drag.
             e.preventDefault();
         }
     }
-
-    if (hellState >= 3) {
-        e.preventDefault();
-    }
 }, { passive: false });
+
+// Scrollbar dragging (and any other scroll source) cannot strand an active overlay.
+window.addEventListener('scroll', () => {
+    if (isOverlayControlOpen()) return;
+    if (quietState >= 3 && window.scrollY !== 0) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    if (hellState >= 3 && !isAtBottom()) {
+        window.scrollTo({ top: document.body.scrollHeight, left: 0, behavior: 'instant' });
+    }
+}, { passive: true });
 
 class MobileCardStack {
     constructor(containerId, cardSelector) {
@@ -4578,7 +4754,7 @@ new MobileCardStack('hell-cards-container', '.hell-stack-card');
       <i class="ri-close-line text-2xl"></i>
     </button>
     <div class="relative group">
-      <img loading="lazy" id="modal-cert-img" src="" alt="Certificate" class="w-full h-auto max-h-[85vh] object-contain rounded-[48px] shadow-2xl">
+      <img loading="lazy" id="modal-cert-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Certificate" class="w-full h-auto max-h-[85vh] object-contain rounded-[48px] shadow-2xl">
       <!-- Deep gradient backdrop covering the bottom half -->
       <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/90 via-black/50 to-transparent rounded-b-[48px] pointer-events-none"></div>
 
@@ -4627,29 +4803,6 @@ new MobileCardStack('hell-cards-container', '.hell-stack-card');
       }
     }
   }
-</script>
-
-<!-- Birthday Profile Picture Swap: swaps to a special pic on July 5th every year -->
-<script>
-(function() {
-  const today = new Date();
-  const month = today.getMonth(); // 0-indexed: June=5, July=6
-  const day = today.getDate();
-
-  const isBirthday = (month === 6 && day === 5); // July 5th
-
-  if (isBirthday) {
-    const profileImg = document.getElementById('about-profile-pic');
-    const badge = document.getElementById('birthday-badge');
-    if (profileImg) {
-      profileImg.src = 'https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/5eaf0c55-a9cd-4371-8600-696f6248b67a/dmddkwr-bcb3a5aa-1e05-44ae-bad2-39bbddb91f2a.png/v1/fill/w_894,h_894,q_70,strp/untitled_design_by_itsharshitgoat_dmddkwr-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi81ZWFmMGM1NS1hOWNkLTQzNzEtODYwMC02OTZmNjI0OGI2N2EvZG1kZGt3ci1iY2IzYTVhYS0xZTA1LTQ0YWUtYmFkMi0zOWJiZGRiOTFmMmEucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.urf-hPGMmYOhqQpnHaki-gajABQScdFMtqgFJ29TdFE';
-      profileImg.alt = 'Harshit - Happy Birthday!';
-    }
-    if (badge) {
-      badge.style.display = 'block';
-    }
-  }
-})();
 </script>
 
 <script>
