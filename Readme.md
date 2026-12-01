@@ -1,4 +1,3 @@
-
 ```
     ██╗  ██╗ █████╗ ██████╗ ███████╗██╗  ██╗██╗████████╗
     ██║  ██║██╔══██╗██╔══██╗██╔════╝██║  ██║██║╚══██╔══╝
@@ -12,290 +11,217 @@
 
 ### _Where pixels meet philosophy._
 
-A digital portfolio that doesn't just show work — it **tells a story**.<br/>
-Scroll up to find Heaven. Scroll down to discover Hell.<br/>
-Somewhere in between, there's code.
+A digital portfolio that doesn't just list work — it **tells a story**.<br/>
+Scroll up past the top to find **Heaven**. Scroll down past the bottom to enter **Hell**.<br/>
+Everything in between is pure DOM, CSS, and Vanilla JavaScript.
 
 <br/>
 
-[![Enter the Universe](https://img.shields.io/badge/%E2%86%92_ENTER_THE_UNIVERSE-%230047AB?style=for-the-badge&logoColor=white)](https://itsharshitgoat.github.io/Website/)
+[![Live Site](https://img.shields.io/badge/%E2%86%92_VISIT_PORTFOLIO-%230047AB?style=for-the-badge&logoColor=white)](https://itsharshitgoat.github.io/Website/)
 &nbsp;&nbsp;
-[![Source](https://img.shields.io/badge/SOURCE_CODE-%23181717?style=for-the-badge&logo=github)](https://github.com/itsharshitgoat/Website)
+[![Source Code](https://img.shields.io/badge/SOURCE_CODE-%23181717?style=for-the-badge&logo=github)](https://github.com/itsharshitgoat/Website)
 &nbsp;&nbsp;
-[![MIT](https://img.shields.io/badge/MIT_LICENSE-%23f5c211?style=for-the-badge)](LICENSE)
+[![MIT License](https://img.shields.io/badge/MIT_LICENSE-%23f5c211?style=for-the-badge)](LICENSE)
 
 <br/>
 
-**`5000 lines`** of hand-written code &nbsp;·&nbsp; **`Zero`** frameworks &nbsp;·&nbsp; **`One`** HTML file &nbsp;·&nbsp; **`Infinite`** vibes
+**Zero** runtime frameworks &nbsp;·&nbsp; **Precompiled** Tailwind CSS &nbsp;·&nbsp; **PWA** offline-ready &nbsp;·&nbsp; **24** interactive projects
 
 </div>
 
 ---
 
-<br/>
+## I. Overview
 
-## I. The Premise
+> _"What if a portfolio wasn't a static resume on a screen — but a **place** you could explore?"_
 
-> _"What if a portfolio wasn't a resume on a screen — but a **place** you could explore?"_
-
-This isn't a website. It's a world engine disguised as a single `index.html` file.
-
-Built entirely in **Vanilla JavaScript**, **Tailwind CSS via CDN**, and the **HTML5 Canvas API**, this portfolio rejects the modern framework rat race and instead bets everything on raw browser power. No React. No Vue. No Angular. No build step. Just the DOM and I.
-
-The result? A sub-second Time to Interactive, GPU-accelerated animations, and a user experience that feels like navigating through a living, breathing digital space.
-
-<br/>
-
-## II. The Architecture
-
-```
-╭─────────────────────────────────────────────────────────────╮
-│                     THE BROWSER ENGINE                      │
-│                                                             │
-│  ┌─────────────┐  ┌──────────────┐  ┌───────────────────┐   │
-│  │  Semantic   │  │  Tailwind    │  │  Vanilla JS       │   │
-│  │  HTML5      │──│  CSS (CDN)   │──│  (ES6+)           │   │ 
-│  │             │  │  + Custom    │  │  + GSAP           │   │
-│  └─────────────┘  └──────────────┘  └─────────┬─────────┘   │
-│                                               │             │
-│  ┌─────────────┐  ┌──────────────┐  ┌─────────▼─────────┐   │
-│  │  Canvas 2D  │  │  Intersection│  │  ScrollTrigger    │   │
-│  │  Game Loop  │  │  Observer    │  │  (GSAP Plugin)    │   │
-│  └─────────────┘  └──────────────┘  └───────────────────┘   │
-╰───────────────────────────┬─────────────────────────────────╯
-                            │
-              ╭─────────────▼─────────────╮
-              │     LIVE INTEGRATIONS     │
-              │                           │
-              │  🎵 Last.fm API           │
-              │  📊 GitHub GraphQL API    │
-              │  📬 FormSubmit API        │
-              │  📈 Google Analytics      │
-              ╰───────────────────────────╯
-```
-
-### Zero-Build Philosophy
-
-There is no `webpack.config.js`. There is no `vite.config.ts`. There is no `node_modules` folder swallowing your disk space.
-
-You open `index.html`. It works. That's the entire deployment story.
-
-<br/>
-
-## III. The Two Realms
-
-The centerpiece of this portfolio is its **thematic state machine** — two hidden dimensions that exist above and below the main content.
-
-### 🕊 HEAVEN — _The Quiet Layer_
-
-Scroll past the top of the page and the world dissolves. The main content blurs, shrinks, and fades away. A new realm emerges: a white, ethereal library shrouded in drifting fog.
-
-**What lives here:**
-- 3D perspective-rendered book cards floating in space
-- *Snow Crash*, *Ready Player One*, *The Art of Game Design* — each with physically modeled page thickness and spine shadows
-- Ambient dust particles that drift on hover
-- A glassmorphism atmosphere built from layered `backdrop-filter: blur(24px)` and radial gradients
-
-**The transition** uses a 3-phase intent system:
-```
-quiet-intent-1  →  Main content shifts, blurs slightly
-quiet-intent-2  →  Main content fades, nav disappears  
-quiet-active    →  Heaven layer takes full control
-```
-
-### 🔥 HELL — _The Infernal Realm_
-
-Scroll past the bottom. The world catches fire.
-
-**What lives here:**
-- Lava glow pulsing from the bottom of the viewport
-- CSS-driven smoke using `mix-blend-mode: screen` on rotating radial gradients
-- Ember particles with randomized physics (`--ember-drift`, `--ember-dur`)
-- The **"Sins of Code"** — floating cards with titles like:
-  - *The Untouchable Function*
-  - *Friday Deployment*
-  - *Works on My Machine*
-  - *TODO: Fix Later*
-- A fire-flicker text effect with layered `text-shadow` animations
-- Chain-link decorative elements in oxidized orange
-
-Both realms feature full fade-out of fixed UI elements (nav, music pill, scroll masks) and reversible descent animations for smooth re-entry.
-
-<br/>
-
-## IV. The Interactions
-
-### 🧭 Magnetic Navigation
-A frosted-glass blob that mathematically tracks your cursor across nav links, smoothly interpolating position and dimensions. Desktop has a top-center pill; mobile gets a bottom-anchored bar.
-
-### ⌨️ Command Palette (`⌘ + K`)
-*Removed.*
-
-### 🎵 Live Music Pill (Last.fm)
-A floating "liquid glass" widget that polls the Last.fm API every 15 seconds:
-- **Playing:** 4-bar CSS equalizer dances, song name + artist scroll
-- **Paused:** Gracefully swaps to a "Last Listened" badge with timestamp
-- Links directly to Spotify for the current track
-
-
-<br/>
-
-## V. The Sections
-
-| # | Section | What's Inside |
-|---|---|---|
-| 1 | **Hero** | Gradient title, typewriter loop cycling philosophies, resume download, GitHub + SoftStack links |
-| 2 | **About** | Horizontal scroll timeline (`scroll-snap-type: x mandatory`) with milestone cards and programmatic navigation |
-| 3 | **Hobbies** | Bento grid of interests with rich imagery |
-| 4 | **Skills** | Animated progress bars for HTML, CSS, JS, React, Node.js, Python, VS Code, Photoshop, Premiere Pro, Notion |
-| 5 | **Certifications** | Flip-card gallery: Az-900, HTML, CSS, JavaScript, Java, Python certs |
-| 6 | **Projects** | 18+ flip-card project showcases with "Why I Built It" back-face reveals |
-| 7 | **Blog** | Articles and thoughts feed |
-| 8 | **Contact** | FormSubmit-powered contact form with spinning red glow validation errors |
-
-<br/>
-
-## VI. The Gallery — Featured Projects
-
-Every project card flips on click to reveal the reasoning behind it.
-
-| Project | What It Does |
-|---|---|
-| **General Store** | CLI tool + MCP server that indexes study materials into a local vector database with source citations |
-| **Tasks Master** | Speed-built todo app — sleek, efficient daily task management |
-| **Carbon Path** | Carbon footprint tracker: emissions saved vs. emitted with greener choice highlights |
-| **Redbrain** | AI safety net for Reddit — context-aware moderation using tone analysis |
-| **Board** | Limitless canvas for visual idea mapping and creative organization |
-| **PKM** | Pokémon team builder with instant type synergy visualization |
-| **Wrap** | Discord bot for invisible server event logging and audit trails |
-| **View** | Distraction-free Unsplash gallery for finding the perfect wallpaper |
-| **Quest** | Discord quest automation script — unlocking perks without the grind |
-| **Asana** | Minimalist focus timer with aesthetic themes and motivating quotes |
-| **R P S** | Rock Paper Scissors with a modern, snappy interface |
-| **Junction** | Digital tea shop storefront with cozy, responsive design |
-| **To Mind** | Another creation in the SoftStack ecosystem |
-| **+ more** | The grid keeps growing... |
-
-<br/>
-
-## VII. Under The Hood
-
-### Typography Strategy
-| Font | Role |
-|---|---|
-| **Helvetica Neue** | High-impact headers |
-| **Inter** | Body text, UI labels |
-| **Roboto Mono** | Terminal, code snippets, structural data |
-| **Lora** | Serif elegance in the Heaven layer |
-| **Pacifico** | Decorative accents |
-
-### Animation Philosophy
-All animations are locked to `transform` and `opacity` — the only two CSS properties that trigger GPU compositing without layout recalculation. This guarantees 60fps on mid-range hardware.
-
-Complex sequences use **GSAP + ScrollTrigger** for orchestrated scroll-based choreography. Simple hover states use native CSS transitions.
-
-### Color System
-| Token | Hex | Usage |
-|---|---|---|
-| Primary | `#0047AB` | Buttons, links, scrollbar, accents |
-| Secondary | `#FFD700` | Highlights, lightbulb icons |
-| Heaven | White / Lavender gradients | The Quiet Layer |
-| Hell | `#FF3C00` → `#FFA000` | The Infernal Realm |
-
-### Performance
-- **Resource Hints:** `preconnect` and `dns-prefetch` for all CDN origins
-- **Image Preloading:** Hero and profile images are `fetchpriority="high"`
-- **Lazy Loading:** All project images use `loading="lazy"`
-- **Custom Scrollbar:** Styled `#0047AB` thumb on blurred white track
-- **Touch Optimization:** `min-height: 44px` touch targets, `16px` minimum font for inputs on mobile
-
-<br/>
-
-## VIII. The Files
-
-```
-Website/
-├── index.html          ← The entire application (5000 lines)
-├── Readme.md           ← You are here
-├── LICENSE             ← MIT
-├── og.png              ← Open Graph social preview image
-├── snowcrash.jpg       ← Snow Crash book cover
-├── thanks.html         ← VIP Thank You page (post-contact)
-├── Cs.html             ← Coming Soon page (T AI Agent)
-└── Certificate/        ← Certification images
-    ├── Az-900.png
-    ├── CSS.png
-    ├── HTML.png
-    ├── JAVA.png
-    ├── JS.png
-    └── Python.png
-```
-
-<br/>
-
-## IX. Run It
-
-```bash
-# Clone
-git clone https://github.com/itsharshitgoat/Website.git
-
-# Enter
-cd Website
-
-# Launch (pick your poison)
-open index.html              # macOS
-xdg-open index.html          # Linux
-start index.html             # Windows
-
-# Or spin up a local server for the full experience
-npx serve .
-# → http://localhost:3000
-```
-
-No `npm install`. No `yarn`. No `pnpm`. No `bun`. Just a browser.
-
-<br/>
-
-## X. Deployment
-
-Push to `main`. GitHub Pages does the rest. That's it. That's the CI/CD pipeline.
-
-<br/>
-
-## XI. What's Next
-
-- [ ] **WebGL Particle Mesh** — Porting the hero background to interactive Three.js
-- [ ] **True OLED Dark Mode** — `#000000` blacks with neon accent lines
-- [ ] **Headless CMS** — Decouple project data from hardcoded HTML
-- [ ] **Firebase Leaderboard** — Global high scores for the hidden Canvas game
-- [ ] **LLM-Powered Chatbot** — Upgrade from deterministic paths to autonomous AI responses
-- [ ] **T AI Agent** — Something exciting. Coming soon. Sooner than you think.
-
-<br/>
-
-## XII. License
-
-**MIT** — Do what you want. But if this architecture inspires you, a credit back would mean the world.
-
-<br/>
+This portfolio is built as a single-page experience in [`index.html`](index.html) with companion pages ([`thanks.html`](thanks.html), [`404.html`](404.html), [`Cs.html`](Cs.html)) and zero runtime frameworks or client-side bundlers. No React, no Vue, no GSAP—just semantic HTML5, precompiled Tailwind CSS ([`styles.css`](styles.css)), native browser APIs (`IntersectionObserver`, Web Audio API, `MutationObserver`, Service Workers), and ES6+ Vanilla JavaScript.
 
 ---
 
+## II. Architecture & Integrations
+
+```
+┌────────────────────────────────────────────────────────────────────┐
+│                         BROWSER RUNTIME                            │
+│                                                                    │
+│  ┌──────────────────┐   ┌───────────────────┐   ┌───────────────┐  │
+│  │  HTML5 + ARIA    │   │  Precompiled      │   │  Vanilla JS   │  │
+│  │  Semantic Layout │──▶│  Tailwind CSS     │──▶│  (ES6+)       │  │
+│  │  + JSON-LD / SEO │   │  (styles.css)     │   │  Zero Deps    │  │
+│  └──────────────────┘   └───────────────────┘   └───────┬───────┘  │
+│                                                         │          │
+│  ┌──────────────────┐   ┌───────────────────┐           │          │
+│  │  Service Worker  │   │  Intersection     │◀──────────┘          │
+│  │  (sw.js) + PWA   │   │  Observer Reveals │                      │
+│  └──────────────────┘   └───────────────────┘                      │
+└─────────────────────────────────┬──────────────────────────────────┘
+                                  │
+                 ┌────────────────▼────────────────┐
+                 │        EXTERNAL SERVICES        │
+                 │                                 │
+                 │  Last.fm API   (Now Playing)    │
+                 │  GitHub Charts (Contrib/Streak) │
+                 │  FormSubmit    (AJAX Contact)   │
+                 │  html2canvas   (VIP PNG Export) │
+                 │  Google Analytics (gtag.js)     │
+                 └─────────────────────────────────┘
+```
+
+### Key Technical Decisions
+- **Precompiled Styles ([`styles.css`](styles.css)):** Ships only the Tailwind v3.4.17 utilities actually used by the pages—no heavy runtime CDN script.
+- **Dependency-Free Reveals:** Uses `IntersectionObserver` with `prefers-reduced-motion` support (`reveal-pending` / `reveal-play`) instead of GSAP.
+- **PWA & Offline Support ([`sw.js`](sw.js), [`manifest.webmanifest`](manifest.webmanifest)):** Uses a network-first strategy for HTML navigations (falling back offline to cached pages or `index.html`) and non-blocking stale-while-revalidate for local static assets.
+- **On-Demand Heavy Libraries:** `html2canvas` on [`thanks.html`](thanks.html) is dynamically loaded only when the user clicks to download their VIP card.
+- **Agent & Search Discoverability:** Includes [`llms.txt`](llms.txt), [`sitemap.xml`](sitemap.xml), [`robots.txt`](robots.txt), Open Graph / Twitter Cards, and JSON-LD `Person` structured data.
+
+---
+
+## III. The Hidden Realms
+
+Above and below the portfolio live two full-viewport interactive dimensions triggered by overscrolling via mouse wheel, touch swipe, or keyboard navigation (`ArrowUp`/`PageUp`/`Home` at the top, `ArrowDown`/`PageDown`/`End`/`Space` at the bottom):
+
+### Heaven — _The Quiet Layer_ (`#quiet-layer`)
+Scroll up past the top of the page and `<main>` dissolves upward into a bright frosted-glass library shrouded in drifting CSS fog:
+- **Synthesized Soundscape:** Uses the Web Audio API (`initAudio`) to fade in a soft low-A sine drone and low-pass filtered ambient wind noise.
+- **3D Floating Books:** Perspective-rendered covers with modeled page edges, spine shadows, and hover dust particles featuring *The Art Of Game Design*, *Snow Crash*, and *Ready Player One*.
+- **Mobile Stack:** Uses `MobileCardStack` so mobile visitors can swipe through the fanned book cards without leaving the realm.
+
+### Hell — _The Infernal Realm_ (`#hell-layer`)
+Scroll down past the footer (or double-swipe up on touch) to enter a dark volcanic dimension:
+- **Atmospheric Effects:** Pulsing bottom lava glow, rotating smoke (`mix-blend-mode: screen`), rising ember particles with custom drift/duration variables, and flickering fire typography.
+- **Sins of Bad Code:** Three terminal-styled cards (*Works On My Machine*, *The Untouchable Function*, and *Friday Deployment*).
+
+Both realms pin the underlying scroll position, suppress transitions when modals are open, and adapt card stacks into swipeable decks below `768px`.
+
+---
+
+## IV. Interactive Features & Sections
+
+| Section | What's Inside |
+|---|---|
+| **Navigation & Music Pill** | Fixed frosted-glass top pill with a magnetic hover/scroll-tracking blob (`#nav-blob`) plus a live Last.fm Now Playing pill (`#now-playing-pill`) that polls every 15s (and on tab focus), shows an animated 4-bar equalizer when playing or a history badge when idle, links directly to Spotify search, and hides once you scroll past the hero. |
+| **Hero (`#home`)** | Gradient display title, looping typewriter tagline, GitHub / Resume / GitLab links, and a liquid-glass "Last updated" badge. |
+| **About (`#about`)** | Two-column editorial layout featuring a sticky washi-taped Arc Card board (`arc-card.png`) alongside justified bio copy with automatically centered final lines. |
+| **Hobbies (`#hobbies`)** | Three image cards (*Binge Watcher*, *Music Listening*, *Reading*) with smooth hover expand descriptions. |
+| **Languages & Tools (`#skills`)** | Glassmorphic `.skill-pill` badges for **8 languages** (`C`, `Rust`, `Java`, `Python`, `HTML`, `CSS`, `JavaScript`, `SQL`) and **7 tools** (`Zen`, `Zed`, `ChatGPT`, `Kaset`, `Notion`, `OpenCode`, `Warp`), paired with a full-width GitHub contribution graph and streak stats card. |
+| **Certifications (`#certifications`)** | 8-tile Bento grid opening into an enhanced lightbox modal (`#cert-modal`) showcasing **AI with Machine Learning** (DTU), **Go** (HackerRank), **Azure Fundamentals (Az-900)** (Microsoft), and **Java / Python / JavaScript / CSS / HTML** (Codédex). |
+| **Projects (`#projects`)** | **24** 3D flip cards (`rotateY(180deg)`) where the front links to the live demo/repo and the back reveals *"So, why I made it?"*. Loads 6 Featured cards initially, with progressive **Load More** (`+6` on desktop, `+3` on mobile). |
+| **Blog & Research (`#blog`)** | Infinite-looping card carousel (`#blog-track`) with 4 posts (*it's been a while*, *Think AI is Cool*, *How Human think*, *What I Am Doing*), flip-card summaries, `localStorage`-backed emoji reactions (`heart`, `rocket`, `smile`), and full reader modals (`#modal1`–`#modal4`). |
+| **Contact (`#contact`)** | Split-panel layout with sky photography (`1.jpeg`), custom red-glow validation, FormSubmit `/ajax/` submission, social links pill, and redirect to the VIP Club page. |
+
+### Featured Projects (First 6 of 24)
+
+| Project | Summary | Link |
+|---|---|---|
+| **General Store** | Local vector database & MCP server indexing study materials for unlimited local AI querying. | [Visit](https://itsharshitgoat.github.io/Vibecode101/) |
+| **Redbrain** | Context- and tone-aware AI moderation safety net for Reddit communities. | [Reddit App](https://developers.reddit.com/apps/skyforredbrain) |
+| **Wrap** | Discord bot logging server events year-round to generate AI "Wrapped" annual recaps. | [GitHub](https://github.com/Itsharshitgoat/Wrap-Discord-Bot) |
+| **Quickset** | Zero-friction, single-click focus timer engineered to eliminate setup overhead. | [Visit](https://itsharshitgoat.github.io/Softstack/quickset.html) |
+| **Novaweb** | Answer-synthesizing search engine aggregator designed to cut lookup time. | [Demo Video](https://youtu.be/BtsuqDRf9rk) |
+| **Portfolio** | This site—designed as an interactive digital handshake. | [Live Site](https://itsharshitgoat.github.io/Website/) |
+
+<details>
+<summary>All 18 Additional Projects in the Grid</summary>
+
+- **SCA** — Department code hub for School of Computer Application ([GitHub](https://github.com/Itsharshitgoat/School-Of-Computer-Application))
+- **Touch Grass** — Satirical reminder to step away from screens ([Visit](https://itsharshitgoat.github.io/touchgrass/))
+- **LLM - 101** — Personal knowledge base on how LLMs work under the hood ([GitHub](https://github.com/Itsharshitgoat/LLM-101))
+- **Tasks Master** — Speed-coded minimalist daily task manager ([GitHub](https://github.com/Itsharshitgoat/taskMaster))
+- **Carbon Path** — Personal carbon footprint tracker ([GitHub](https://github.com/Itsharshitgoat/School-Of-Computer-Application/tree/main/JMP))
+- **Board** — Infinite visual workspace canvas for mapping ideas ([Visit](https://itsharshitgoat.github.io/Board/))
+- **PKM** — Competitive Pokémon team builder and type-synergy visualizer ([Visit](https://poke-match-five.vercel.app/))
+- **View** — Distraction-free Unsplash wallpaper gallery ([Visit](https://itsharshitgoat.github.io/View/))
+- **Quest** — Automation script for Discord quests ([GitHub](https://github.com/Itsharshitgoat/Discord-Quest))
+- **Asana** — Calm focus timer with themes and quotes ([Visit](https://itsharshitgoat.github.io/Asana))
+- **R P S** — Modern Rock Paper Scissors game ([GitHub](https://github.com/Itsharshitgoat/RPS-Game))
+- **Junction** — Cozy tea shop storefront concept (*The Chai Junction*) ([Visit](https://itsharshitgoat.github.io/TCJ/))
+- **To Mind** — Ultra-minimalist thought & note capture app ([Visit](https://itsharshitgoat.github.io/Softstack/To%20Mind.html))
+- **Macncheese** — Warm, conversational AI chatbot concept ([Visit](https://itsharshitgoat.github.io/Softstack/Macncheese.html))
+- **WebOS** — Browser-based retro 90s OS portfolio ([Visit](https://itsharshitgoat.github.io/HarshitWebOS/))
+- **T AI** — Local-first autonomous LLM agent exploration ([GitHub](https://github.com/Itsharshitgoat/T))
+- **Question** — Interactive coded invite site ([Visit](https://itsharshitgoat.github.io/Invite/))
+- **Retrot** — Gamified 8-bit adventure resume ([Visit](https://itsharshitgoat.github.io/Retro-Portfolio/))
+
+</details>
+
+---
+
+## V. Companion Pages
+
+- **[`thanks.html`](thanks.html) — VIP Club:** Post-contact confirmation card generating a random `VIP-XXXXXX` Member ID, a share modal (X, Instagram Stories instructions, Reddit), and PNG export (`vip.png`) powered by lazy-loaded `html2canvas`.
+- **[`404.html`](404.html) — Missing Realm:** Frosted-glass 404 page clipped with the main site background texture.
+- **[`Cs.html`](Cs.html) — Coming Soon:** Teaser page for **T AI Agent**.
+
+---
+
+## VI. Repository Structure
+
+```
+Website/
+├── index.html               # Main portfolio page (markup, realm styles & vanilla JS)
+├── styles.css               # Precompiled Tailwind CSS (v3.4.17) + custom base rules
+├── sw.js                    # Service Worker (network-first pages, SWR local assets)
+├── manifest.webmanifest     # PWA manifest
+├── thanks.html              # VIP Club thank-you page (post-contact)
+├── 404.html                 # Custom 404 page
+├── Cs.html                  # Coming Soon page (T AI Agent)
+├── llms.txt                 # AI-agent-friendly site & bio summary
+├── robots.txt               # Crawler directives
+├── sitemap.xml              # XML sitemap
+├── Readme.md                # Project documentation
+├── LICENSE                  # MIT License
+├── 1.jpeg                   # Contact section background photo
+├── arc-card.png             # Arc Card portrait featured in About Me
+├── background.webp          # Site-wide fixed background texture
+├── og.png                   # Open Graph / Twitter Card preview image
+├── snowcrash.jpg            # Snow Crash book cover (Heaven layer)
+├── icons/
+│   ├── apple-touch-icon.png
+│   ├── icon-192.png
+│   └── icon-512.png
+└── Certificate/
+    ├── Az-900.png
+    ├── CSS.png
+    ├── HTML.png
+    ├── Harshit Prasad.png
+    ├── JAVA.png
+    ├── JS.png
+    ├── Python.png
+    └── go.jpeg
+```
+
+---
+
+## VII. Running Locally & Deployment
+
+### Local Preview
+Because Service Workers and FormSubmit's AJAX endpoint require HTTP(S) rather than `file://`, serve the directory over a local static server:
+
+```bash
+git clone https://github.com/itsharshitgoat/Website.git
+cd Website
+
+# Using Node
+npx serve .
+
+# Or using Python
+python3 -m http.server 3000
+```
+
+Then open `http://localhost:3000`.
+
+### Deployment
+Hosted directly on **GitHub Pages** from the `main` branch—no build step or CI workflow required.
+
+---
+
+## VIII. License & Connect
+
+Licensed under the [MIT License](LICENSE) © 2025 Harshit.
+
 <div align="center">
 
-<br/>
-
-```
-     Built with raw JavaScript, questionable sleep schedules,
-              and an unreasonable amount of CSS blur.
-```
-
-<br/>
-
-**[@itsharshitgoat](https://github.com/Itsharshitgoat)** · [X/Twitter](https://x.com/itsharshitgoat) · [Instagram](https://www.instagram.com/itsharshitgoat/) · [LinkedIn](https://www.linkedin.com/in/harshit-prasad-833986370/) · [Reddit](https://www.reddit.com/user/itsharshitgoat)
-
-<br/>
-
-_"What if we made it do this… but cooler?"_
+**[@itsharshitgoat](https://github.com/Itsharshitgoat)** · [GitLab](https://gitlab.com/itsharshitgoat) · [X / Twitter](https://x.com/itsharshitgoat) · [Instagram](https://www.instagram.com/itsharshitgoat/) · [Bluesky](https://bsky.app/profile/itsharshitgoat.bsky.social) · [LinkedIn](https://www.linkedin.com/in/harshit-prasad-833986370/) · [Reddit](https://www.reddit.com/user/itsharshitgoat)
 
 </div>
